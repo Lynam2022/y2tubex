@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://y2tubex.com/sitemap.xml 

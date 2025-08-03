@@ -1,0 +1,1145 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Y2TubeX | Tải Video YouTube Miễn Phí</title>
+    <meta name="description" content="Tải video YouTube chất lượng cao, âm thanh MP3/WAV và phụ đề với Y2TubeX. Miễn phí, nhanh chóng và an toàn.">
+    <meta name="keywords" content="tải video youtube, download youtube, youtube to mp3, youtube to mp4, phụ đề youtube">
+    <meta name="theme-color" content="#ffffff">
+    
+    <!-- Favicon và Icons -->
+    <link rel="icon" type="image/svg+xml" href="download-svgrepo-com.svg">
+    <link rel="apple-touch-icon" href="download-svgrepo-com.svg">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles1.1.css">
+    <!-- Flag Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icon-css@4.1.7/css/flag-icons.min.css">
+    <!-- Language Manager -->
+    <script src="js/language.js"></script>
+    <script>
+        // Định nghĩa ánh xạ quốc gia sang ngôn ngữ
+        const countryLangMap = {
+  AF: 'fa', AL: 'sq', DZ: 'ar', AS: 'en', AD: 'ca', AO: 'pt', AG: 'en', AR: 'es', AM: 'hy', AU: 'en', AT: 'de', AZ: 'az', BS: 'en', BH: 'ar', BD: 'bn', BB: 'en', BY: 'be', BE: 'nl', BZ: 'en', BJ: 'fr', BM: 'en', BT: 'dz', BO: 'es', BA: 'bs', BW: 'en', BR: 'pt', BN: 'ms', BG: 'bg', BF: 'fr', BI: 'fr', KH: 'km', CM: 'fr', CA: 'en', CV: 'pt', CF: 'fr', TD: 'fr', CL: 'es', CN: 'zh', CO: 'es', KM: 'ar', CG: 'fr', CD: 'fr', CR: 'es', CI: 'fr', HR: 'hr', CU: 'es', CY: 'el', CZ: 'cs', DK: 'da', DJ: 'fr', DM: 'en', DO: 'es', EC: 'es', EG: 'ar', SV: 'es', GQ: 'es', ER: 'ti', EE: 'et', ET: 'am', FJ: 'en', FI: 'fi', FR: 'fr', GA: 'fr', GM: 'en', GE: 'ka', DE: 'de', GH: 'en', GR: 'el', GD: 'en', GT: 'es', GN: 'fr', GW: 'pt', GY: 'en', HT: 'fr', HN: 'es', HU: 'hu', IS: 'is', IN: 'hi', ID: 'id', IR: 'fa', IQ: 'ar', IE: 'en', IL: 'he', IT: 'it', JM: 'en', JP: 'ja', JO: 'ar', KZ: 'kk', KE: 'en', KI: 'en', KP: 'ko', KR: 'ko', KW: 'ar', KG: 'ky', LA: 'lo', LV: 'lv', LB: 'ar', LS: 'en', LR: 'en', LY: 'ar', LI: 'de', LT: 'lt', LU: 'fr', MG: 'fr', MW: 'en', MY: 'ms', MV: 'dv', ML: 'fr', MT: 'mt', MH: 'en', MR: 'ar', MU: 'en', MX: 'es', FM: 'en', MD: 'ro', MC: 'fr', MN: 'mn', ME: 'sr', MA: 'ar', MZ: 'en', MM: 'my', NA: 'en', NR: 'en', NP: 'ne', NL: 'nl', NZ: 'en', NI: 'es', NE: 'fr', NG: 'en', NO: 'no', OM: 'ar', PK: 'ur', PW: 'en', PA: 'es', PG: 'en', PY: 'es', PE: 'es', PH: 'fil', PL: 'pl', PT: 'pt', QA: 'ar', RO: 'ro', RU: 'ru', RW: 'rw', KN: 'en', LC: 'en', VC: 'en', WS: 'sm', SM: 'it', ST: 'pt', SA: 'ar', SN: 'fr', RS: 'sr', SC: 'fr', SL: 'en', SG: 'en', SK: 'sk', SI: 'sl', SB: 'en', SO: 'so', ZA: 'en', SS: 'en', ES: 'es', LK: 'si', SD: 'ar', SR: 'nl', SE: 'sv', CH: 'de', SY: 'ar', TW: 'zh-TW', TJ: 'tg', TZ: 'sw', TH: 'th', TL: 'pt', TG: 'fr', TO: 'en', TT: 'en', TN: 'ar', TR: 'tr', TM: 'tk', TV: 'en', UG: 'en', UA: 'uk', AE: 'ar', GB: 'en', US: 'en', UY: 'es', UZ: 'uz', VU: 'en', VA: 'it', VE: 'es', VN: 'vi', YE: 'ar', ZM: 'en', ZW: 'en'
+};
+
+        // Hàm khởi tạo LanguageManager
+        async function initializeLanguageManager(countryCode, lang) {
+            window.clientCountry = countryCode || 'US';
+            window.clientLanguage = lang || 'en';
+            if (!window.languageManager) {
+                window.languageManager = new LanguageManager();
+                await window.languageManager.init();
+            } else {
+                window.languageManager.currentLanguage = window.clientLanguage;
+                window.languageManager.clientCountry = window.clientCountry;
+                await window.languageManager.setupLanguageDetection();
+            }
+            console.log('[LANG][AUTO] IP Country:', countryCode, '→ Auto language:', lang);
+            // Đảm bảo fetchBtn đúng giao diện mobile sau khi dịch
+            if (window.updateFetchBtnResponsive) window.updateFetchBtnResponsive();
+        }
+
+        // Hàm fetch IP với retry - Chỉ sử dụng external APIs
+        function fetchIPWithRetry(attempt = 0, maxAttempts = 3) {
+            const apiUrls = [
+                'https://api.country.is/',
+                'https://ipapi.co/json/',
+                'https://freegeoip.app/json/'
+            ];
+            
+            // Bỏ qua local API để tránh CORS
+            if (attempt >= apiUrls.length) {
+                initializeLanguageManager('US', 'en');
+                return;
+            }
+            
+            fetch(apiUrls[attempt])
+                .then(res => res.json())
+                .then(data => {
+                    const ip = data.ip || data.query || data.client_ip || '';
+                    const countryCode = data.countryCode || data.country || data.country_code || 'US';
+                    const lang = countryLangMap[countryCode] || 'en';
+                    console.log('[LANG][AUTO] IP:', ip, '| Country:', countryCode, '| Auto language:', lang);
+                    initializeLanguageManager(countryCode, lang);
+                })
+                .catch(err => {
+                    console.error(`🌐 GeoIP error (attempt ${attempt + 1}):`, err);
+                    if (attempt < maxAttempts - 1) {
+                        setTimeout(() => fetchIPWithRetry(attempt + 1, maxAttempts), 1000);
+                    } else {
+                        initializeLanguageManager('US', 'en');
+                    }
+                });
+        }
+
+        // Run initialization logic after the DOM is fully loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            // Luôn fetch IP để xác định ngôn ngữ, đã loại bỏ kiểm tra localStorage
+            fetchIPWithRetry();
+        });
+    </script>
+    <script>
+    // Bảo vệ mã nguồn
+    (function(){
+      document.addEventListener('keydown', function(e) {
+        if (e.ctrlKey && (e.key === 'u' || e.key === 's')) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+      });
+    })();
+    </script>
+</head>
+<body data-bs-theme="light">
+    <div class="container-fluid p-0">
+        <!-- Mobile Only Ad Sidebar (Header) -->
+        <div class="d-block d-lg-none">
+            <div class="ad-container mobile-header-ad mb-2">
+                <div class="ad-content"></div>
+            </div>
+        </div>
+        <!-- Header -->
+        <header class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="/">
+                    <i class="fab fa-youtube me-2"></i>
+                    <span class="brand-text">Y2TubeX</span>
+                </a>
+
+                <div class="navbar-nav ms-auto d-flex flex-row align-items-center gap-3">
+                    <!-- Language Selector -->
+                    <div class="nav-item">
+                        <div class="dropdown">
+                            <button class="btn btn-outline-light btn-sm dropdown-toggle language-dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-globe me-1"></i>
+                                <span id="current-lang">Language</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end language-dropdown" style="max-height: 300px; overflow-y: auto;">
+                                <!-- Bổ sung đầy đủ các ngôn ngữ phổ biến trên thế giới -->
+                                <!-- Ngôn ngữ được sử dụng nhiều nhất - ưu tiên đầu tiên -->
+                                <li><a class="dropdown-item" href="#" data-lang="vi"><span class="flag-icon flag-icon-vn me-1"></span>Tiếng Việt</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="en"><span class="flag-icon flag-icon-us me-1"></span>English</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="zh"><span class="flag-icon flag-icon-cn me-1"></span>中文(简体)</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="zh-TW"><span class="flag-icon flag-icon-tw me-1"></span>中文(繁體)</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="ja"><span class="flag-icon flag-icon-jp me-1"></span>日本語</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="ko"><span class="flag-icon flag-icon-kr me-1"></span>한국어</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="th"><span class="flag-icon flag-icon-th me-1"></span>ไทย</a></li>
+                                
+                                <!-- Ngôn ngữ phổ biến khác -->
+                                <li><a class="dropdown-item" href="#" data-lang="es"><span class="flag-icon flag-icon-es me-1"></span>Español</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="fr"><span class="flag-icon flag-icon-fr me-1"></span>Français</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="de"><span class="flag-icon flag-icon-de me-1"></span>Deutsch</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="it"><span class="flag-icon flag-icon-it me-1"></span>Italiano</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="pt"><span class="flag-icon flag-icon-pt me-1"></span>Português</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="ru"><span class="flag-icon flag-icon-ru me-1"></span>Русский</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="ar"><span class="flag-icon flag-icon-sa me-1"></span>العربية</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="hi"><span class="flag-icon flag-icon-in me-1"></span>हिन्दी</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="id"><span class="flag-icon flag-icon-id me-1"></span>Bahasa Indonesia</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="ms"><span class="flag-icon flag-icon-my me-1"></span>Bahasa Melayu</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="tr"><span class="flag-icon flag-icon-tr me-1"></span>Türkçe</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="pl"><span class="flag-icon flag-icon-pl me-1"></span>Polski</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="nl"><span class="flag-icon flag-icon-nl me-1"></span>Nederlands</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="sv"><span class="flag-icon flag-icon-se me-1"></span>Svenska</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="no"><span class="flag-icon flag-icon-no me-1"></span>Norsk</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="da"><span class="flag-icon flag-icon-dk me-1"></span>Dansk</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="fi"><span class="flag-icon flag-icon-fi me-1"></span>Suomi</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="cs"><span class="flag-icon flag-icon-cz me-1"></span>Čeština</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="hu"><span class="flag-icon flag-icon-hu me-1"></span>Magyar</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="el"><span class="flag-icon flag-icon-gr me-1"></span>Ελληνικά</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="ro"><span class="flag-icon flag-icon-ro me-1"></span>Română</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="bg"><span class="flag-icon flag-icon-bg me-1"></span>Български</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="hr"><span class="flag-icon flag-icon-hr me-1"></span>Hrvatski</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="sk"><span class="flag-icon flag-icon-sk me-1"></span>Slovenčina</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="sl"><span class="flag-icon flag-icon-si me-1"></span>Slovenščina</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="et"><span class="flag-icon flag-icon-ee me-1"></span>Eesti</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="lv"><span class="flag-icon flag-icon-lv me-1"></span>Latviešu</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="lt"><span class="flag-icon flag-icon-lt me-1"></span>Lietuvių</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="uk"><span class="flag-icon flag-icon-ua me-1"></span>Українська</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="be"><span class="flag-icon flag-icon-by me-1"></span>Беларуская</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="sr"><span class="flag-icon flag-icon-rs me-1"></span>Српски</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="mk"><span class="flag-icon flag-icon-mk me-1"></span>Македонски</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="ka"><span class="flag-icon flag-icon-ge me-1"></span>ქართული</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="hy"><span class="flag-icon flag-icon-am me-1"></span>Հայերեն</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="az"><span class="flag-icon flag-icon-az me-1"></span>Azərbaycan</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="kk"><span class="flag-icon flag-icon-kz me-1"></span>Қазақ</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="uz"><span class="flag-icon flag-icon-uz me-1"></span>O'zbek</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="tk"><span class="flag-icon flag-icon-tm me-1"></span>Türkmençe</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="ky"><span class="flag-icon flag-icon-kg me-1"></span>Кыргызча</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="tg"><span class="flag-icon flag-icon-tj me-1"></span>Тоҷикӣ</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="fa"><span class="flag-icon flag-icon-ir me-1"></span>فارسی</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="ps"><span class="flag-icon flag-icon-af me-1"></span>پښتو</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="ur"><span class="flag-icon flag-icon-pk me-1"></span>اردو</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="sd"><span class="flag-icon flag-icon-pk me-1"></span>سنڌي</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="bn"><span class="flag-icon flag-icon-bd me-1"></span>বাংলা</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="ta"><span class="flag-icon flag-icon-in me-1"></span>தமிழ்</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="te"><span class="flag-icon flag-icon-in me-1"></span>తెలుగు</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="ml"><span class="flag-icon flag-icon-in me-1"></span>മലയാളം</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="kn"><span class="flag-icon flag-icon-in me-1"></span>ಕನ್ನಡ</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="gu"><span class="flag-icon flag-icon-in me-1"></span>ગુજરાતી</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="pa"><span class="flag-icon flag-icon-in me-1"></span>ਪੰਜਾਬੀ</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="mr"><span class="flag-icon flag-icon-in me-1"></span>मराठी</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="ne"><span class="flag-icon flag-icon-np me-1"></span>नेपाली</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="si"><span class="flag-icon flag-icon-lk me-1"></span>සිංහල</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="my"><span class="flag-icon flag-icon-mm me-1"></span>မြန်မာ</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="km"><span class="flag-icon flag-icon-kh me-1"></span>ខ្មែរ</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="lo"><span class="flag-icon flag-icon-la me-1"></span>ລາວ</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="mn"><span class="flag-icon flag-icon-mn me-1"></span>Монгол</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="jw"><span class="flag-icon flag-icon-id me-1"></span>Basa Jawa</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="su"><span class="flag-icon flag-icon-id me-1"></span>Basa Sunda</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="tl"><span class="flag-icon flag-icon-ph me-1"></span>Filipino</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="sw"><span class="flag-icon flag-icon-ke me-1"></span>Kiswahili</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="so"><span class="flag-icon flag-icon-so me-1"></span>Soomaali</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="am"><span class="flag-icon flag-icon-et me-1"></span>አማርኛ</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="ha"><span class="flag-icon flag-icon-ng me-1"></span>Hausa</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="ig"><span class="flag-icon flag-icon-ng me-1"></span>Igbo</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="yo"><span class="flag-icon flag-icon-ng me-1"></span>Yorùbá</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="zu"><span class="flag-icon flag-icon-za me-1"></span>isiZulu</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="xh"><span class="flag-icon flag-icon-za me-1"></span>isiXhosa</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="af"><span class="flag-icon flag-icon-za me-1"></span>Afrikaans</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="st"><span class="flag-icon flag-icon-ls me-1"></span>Sesotho</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="sn"><span class="flag-icon flag-icon-zw me-1"></span>Shona</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="mg"><span class="flag-icon flag-icon-mg me-1"></span>Malagasy</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="mi"><span class="flag-icon flag-icon-nz me-1"></span>Māori</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="haw"><span class="flag-icon flag-icon-us me-1"></span>ʻŌlelo Hawaiʻi</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="iw"><span class="flag-icon flag-icon-il me-1"></span>עברית</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="yi"><span class="flag-icon flag-icon-il me-1"></span>יידיש</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="hmn"><span class="flag-icon flag-icon-cn me-1"></span>Hmong</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="ku"><span class="flag-icon flag-icon-iq me-1"></span>Kurdî</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="is"><span class="flag-icon flag-icon-is me-1"></span>Íslenska</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="ga"><span class="flag-icon flag-icon-ie me-1"></span>Gaeilge</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="cy"><span class="flag-icon flag-icon-gb me-1"></span>Cymraeg</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="mt"><span class="flag-icon flag-icon-mt me-1"></span>Malti</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="sq"><span class="flag-icon flag-icon-al me-1"></span>Shqip</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="bs"><span class="flag-icon flag-icon-ba me-1"></span>Bosanski</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="ca"><span class="flag-icon flag-icon-es me-1"></span>Català</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="ceb"><span class="flag-icon flag-icon-ph me-1"></span>Cebuano</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="ny"><span class="flag-icon flag-icon-mw me-1"></span>Chichewa</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="co"><span class="flag-icon flag-icon-fr me-1"></span>Corsu</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="eu"><span class="flag-icon flag-icon-es me-1"></span>Euskara</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="eo"><span class="flag-icon flag-icon-un me-1"></span>Esperanto</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="fy"><span class="flag-icon flag-icon-nl me-1"></span>Frysk</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="gl"><span class="flag-icon flag-icon-es me-1"></span>Galego</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="ht"><span class="flag-icon flag-icon-ht me-1"></span>Kreyòl Ayisyen</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="lb"><span class="flag-icon flag-icon-lu me-1"></span>Lëtzebuergesch</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="la"><span class="flag-icon flag-icon-va me-1"></span>Latina</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="sm"><span class="flag-icon flag-icon-ws me-1"></span>Gagana Samoa</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="gd"><span class="flag-icon flag-icon-gb me-1"></span>Gàidhlig</a></li>
+                                <li><a class="dropdown-item" href="#" data-lang="dv"><span class="flag-icon flag-icon-mv me-1"></span>ދިވެހި</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Hidden Google Translate -->
+                    <!-- <div id="google_translate_element" style="display: none;"></div> -->
+
+                    <!-- Theme Switcher -->
+                    <div class="nav-item">
+                        <button class="btn btn-outline-light btn-sm theme-toggle" id="theme-toggle" title="Chuyển đổi giao diện sáng/tối" aria-label="Toggle theme">
+                            <i class="fas fa-sun" id="theme-icon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Main Content with Ad Layout -->
+        <div class="row g-0">
+            <!-- Left Sidebar Ad (Desktop Only) -->
+            <div class="col-lg-2 d-none d-lg-block">
+                <div class="sticky-top" style="top: 100px;">
+                    <div class="ad-container left-ad"><div class="ad-content" id="left1"></div></div>
+                    <div class="ad-container left-ad"><div class="ad-content" id="left2"></div></div>
+                </div>
+            </div>
+            <!-- Main Content Area -->
+            <div class="col-lg-8">
+                <!-- Main Top Ad -->
+                <div id="mainTopAd"></div>
+                <main class="main-content py-4">
+                    <!-- Hero Section -->
+                    <div class="text-center mb-5">
+                        <h1 class="display-5 fw-bold mb-3">
+                            <i class="fab fa-youtube text-danger me-2"></i>
+                            <span class="brand-gradient">Y2TubeX</span>
+                        </h1>
+                        <p class="lead text-muted mb-4">
+                            <span data-i18n="heroDescription1">Tải video YouTube, âm thanh MP3/WAV và phụ đề với chất lượng cao.</span><br>
+                            <span data-i18n="heroDescription2">Miễn phí, nhanh chóng và an toàn.</span>
+                        </p>
+                        <div class="feature-badges d-flex flex-wrap justify-content-center gap-2 mb-4">
+                            <span class="badge bg-success rounded-pill">
+                                <i class="fas fa-check me-1"></i><span data-i18n="badgeFree">Miễn phí 100%</span>
+                            </span>
+                            <span class="badge bg-primary rounded-pill">
+                                <i class="fas fa-hd-video me-1"></i><span data-i18n="badgeHD">Chất lượng HD</span>
+                            </span>
+                            <span class="badge bg-info rounded-pill">
+                                <i class="fas fa-mobile-alt me-1"></i><span data-i18n="badgeMobile">Tối ưu mobile</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-12">
+                            <!-- URL Input Card -->
+                            <div class="card shadow-sm mb-4">
+                                <div class="card-header bg-primary text-white">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-download me-2"></i>
+                                        <span data-i18n="downloadCardTitle">Download YouTube Content</span>
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="container">
+                                        <h1 class="title"><i class="fab fa-youtube"></i> <span data-i18n="title">Tải
+                                                Video
+                                                YouTube</span>
+                                        </h1>
+                                        <p class="subtitle"><i class="fas fa-link"></i>
+                                            <span data-i18n="subtitle">Dán
+                                                link từ
+                                                YouTube để
+                                                tải video!</span>
+                                        </p>
+                                        <div class="input-group">
+                                            <div class="input-wrapper">
+                                                <i id="validationIcon" class="fas fa-check-circle validation-icon"></i>
+                                                <input type="text" id="videoUrl" data-i18n-placeholder="pastePlaceholder" placeholder="Dán link nội dung (ví dụ: https://www.youtube.com/watch?v=DZIASl9q90s)">
+                                                <button id="pasteBtn" class="paste-btn" title="Dán link" data-i18n-title="pasteBtnTitle"><i class="fas fa-paste"></i></button>
+                                                <button id="clearBtn" class="clear-btn" title="Xóa link" data-i18n-title="clearBtnTitle" style="display: none;"><i class="fas fa-times"></i></button>
+                                            </div>
+                                            <button id="fetchBtn" class="fetch-btn"><i class="fas fa-download me-2"></i> Download</button>
+                                        </div>
+                                        <div class="content-preview" id="contentPreview" style="display: none;">
+                                            <div class="video-info" style="width: 100%;">
+                                                <img id="thumbnail" src="assets/images/placeholder.png" alt="Thumbnail" style="width:100%; height:auto;" onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iI2YwZjBmMCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiM2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5UaHVtYm5haWwgTm90IEF2YWlsYWJsZTwvdGVhHQ+PC9zdmc+';">
+                                                <div class="title-group">
+                                                    <h3 id="title" class="title-box">Video Title</h3>
+                                                    <button id="copyTitleBtn" class="copy-btn" data-i18n-title="copyTitle" title="Sao chép tiêu đề"><i class="fas fa-copy"></i></button>
+                                                </div>
+                                            </div>
+                                            <div class="download-options">
+                                                <div class="download-content">
+                                                    <h3 data-i18n="downloadSubtitle">Tải Phụ Đề</h3>
+                                                    <div class="select-wrapper d-flex flex-column flex-sm-row gap-2 mb-2">
+                                                        <div class="custom-select-wrapper mb-2 mb-sm-0">
+                                                            <div class="custom-select" id="subtitleLanguageCustom">
+                                                                <div class="custom-select__trigger">
+                                                                    <div class="custom-select__selected">
+                                                                        <span data-i18n="selectLanguage">Chọn ngôn ngữ phụ đề</span>
+                                                                    </div>
+                                                                    <div class="custom-arrow"></div>
+                                                                </div>
+                                                                <div class="custom-options" id="subtitleLanguageOptions">
+                                                                    <span class="custom-option" data-value="" data-flag="" data-name="Chọn ngôn ngữ phụ đề">
+                                                                        <span data-i18n="selectLanguage">Chọn ngôn ngữ phụ đề</span>
+                                                                    </span>
+                                                                    <!-- Ngôn ngữ được sử dụng nhiều nhất - ưu tiên đầu tiên -->
+                                                                    <span class="custom-option" data-value="vi" data-flag="vn" data-name="Tiếng Việt">
+                                                                        <img src="https://flagcdn.com/24x18/vn.png" class="flag-icon" alt="Tiếng Việt">
+                                                                        <span>Tiếng Việt</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="en" data-flag="gb" data-name="English">
+                                                                        <img src="https://flagcdn.com/24x18/gb.png" class="flag-icon" alt="English">
+                                                                        <span>English</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="zh" data-flag="cn" data-name="中文 (简体)">
+                                                                        <img src="https://flagcdn.com/24x18/cn.png" class="flag-icon" alt="中文 (简体)">
+                                                                        <span>中文 (简体)</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="zh-tw" data-flag="tw" data-name="中文 (繁體)">
+                                                                        <img src="https://flagcdn.com/24x18/tw.png" class="flag-icon" alt="中文 (繁體)">
+                                                                        <span>中文 (繁體)</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="ja" data-flag="jp" data-name="日本語">
+                                                                        <img src="https://flagcdn.com/24x18/jp.png" class="flag-icon" alt="日本語">
+                                                                        <span>日本語</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="ko" data-flag="kr" data-name="한국어">
+                                                                        <img src="https://flagcdn.com/24x18/kr.png" class="flag-icon" alt="한국어">
+                                                                        <span>한국어</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="th" data-flag="th" data-name="ไทย">
+                                                                        <img src="https://flagcdn.com/24x18/th.png" class="flag-icon" alt="ไทย">
+                                                                        <span>ไทย</span>
+                                                                    </span>
+                                                                    <!-- Ngôn ngữ phổ biến khác -->
+                                                                    <span class="custom-option" data-value="es" data-flag="es" data-name="Español">
+                                                                        <img src="https://flagcdn.com/24x18/es.png" class="flag-icon" alt="Español">
+                                                                        <span>Español</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="fr" data-flag="fr" data-name="Français">
+                                                                        <img src="https://flagcdn.com/24x18/fr.png" class="flag-icon" alt="Français">
+                                                                        <span>Français</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="de" data-flag="de" data-name="Deutsch">
+                                                                        <img src="https://flagcdn.com/24x18/de.png" class="flag-icon" alt="Deutsch">
+                                                                        <span>Deutsch</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="it" data-flag="it" data-name="Italiano">
+                                                                        <img src="https://flagcdn.com/24x18/it.png" class="flag-icon" alt="Italiano">
+                                                                        <span>Italiano</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="pt" data-flag="pt" data-name="Português">
+                                                                        <img src="https://flagcdn.com/24x18/pt.png" class="flag-icon" alt="Português">
+                                                                        <span>Português</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="ru" data-flag="ru" data-name="Русский">
+                                                                        <img src="https://flagcdn.com/24x18/ru.png" class="flag-icon" alt="Русский">
+                                                                        <span>Русский</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="ar" data-flag="sa" data-name="العربية">
+                                                                        <img src="https://flagcdn.com/24x18/sa.png" class="flag-icon" alt="العربية">
+                                                                        <span>العربية</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="hi" data-flag="in" data-name="हिन्दी">
+                                                                        <img src="https://flagcdn.com/24x18/in.png" class="flag-icon" alt="हिन्दी">
+                                                                        <span>हिन्दी</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="id" data-flag="id" data-name="Bahasa Indonesia">
+                                                                        <img src="https://flagcdn.com/24x18/id.png" class="flag-icon" alt="Bahasa Indonesia">
+                                                                        <span>Bahasa Indonesia</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="ms" data-flag="my" data-name="Bahasa Melayu">
+                                                                        <img src="https://flagcdn.com/24x18/my.png" class="flag-icon" alt="Bahasa Melayu">
+                                                                        <span>Bahasa Melayu</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="tr" data-flag="tr" data-name="Türkçe">
+                                                                        <img src="https://flagcdn.com/24x18/tr.png" class="flag-icon" alt="Türkçe">
+                                                                        <span>Türkçe</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="pl" data-flag="pl" data-name="Polski">
+                                                                        <img src="https://flagcdn.com/24x18/pl.png" class="flag-icon" alt="Polski">
+                                                                        <span>Polski</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="nl" data-flag="nl" data-name="Nederlands">
+                                                                        <img src="https://flagcdn.com/24x18/nl.png" class="flag-icon" alt="Nederlands">
+                                                                        <span>Nederlands</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="sv" data-flag="se" data-name="Svenska">
+                                                                        <img src="https://flagcdn.com/24x18/se.png" class="flag-icon" alt="Svenska">
+                                                                        <span>Svenska</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="no" data-flag="no" data-name="Norsk">
+                                                                        <img src="https://flagcdn.com/24x18/no.png" class="flag-icon" alt="Norsk">
+                                                                        <span>Norsk</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="da" data-flag="dk" data-name="Dansk">
+                                                                        <img src="https://flagcdn.com/24x18/dk.png" class="flag-icon" alt="Dansk">
+                                                                        <span>Dansk</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="fi" data-flag="fi" data-name="Suomi">
+                                                                        <img src="https://flagcdn.com/24x18/fi.png" class="flag-icon" alt="Suomi">
+                                                                        <span>Suomi</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="cs" data-flag="cz" data-name="Čeština">
+                                                                        <img src="https://flagcdn.com/24x18/cz.png" class="flag-icon" alt="Čeština">
+                                                                        <span>Čeština</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="hu" data-flag="hu" data-name="Magyar">
+                                                                        <img src="https://flagcdn.com/24x18/hu.png" class="flag-icon" alt="Magyar">
+                                                                        <span>Magyar</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="el" data-flag="gr" data-name="Ελληνικά">
+                                                                        <img src="https://flagcdn.com/24x18/gr.png" class="flag-icon" alt="Ελληνικά">
+                                                                        <span>Ελληνικά</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="ro" data-flag="ro" data-name="Română">
+                                                                        <img src="https://flagcdn.com/24x18/ro.png" class="flag-icon" alt="Română">
+                                                                        <span>Română</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="bg" data-flag="bg" data-name="Български">
+                                                                        <img src="https://flagcdn.com/24x18/bg.png" class="flag-icon" alt="Български">
+                                                                        <span>Български</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="hr" data-flag="hr" data-name="Hrvatski">
+                                                                        <img src="https://flagcdn.com/24x18/hr.png" class="flag-icon" alt="Hrvatski">
+                                                                        <span>Hrvatski</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="sk" data-flag="sk" data-name="Slovenčina">
+                                                                        <img src="https://flagcdn.com/24x18/sk.png" class="flag-icon" alt="Slovenčina">
+                                                                        <span>Slovenčina</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="sl" data-flag="si" data-name="Slovenščina">
+                                                                        <img src="https://flagcdn.com/24x18/si.png" class="flag-icon" alt="Slovenščina">
+                                                                        <span>Slovenščina</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="et" data-flag="ee" data-name="Eesti">
+                                                                        <img src="https://flagcdn.com/24x18/ee.png" class="flag-icon" alt="Eesti">
+                                                                        <span>Eesti</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="lv" data-flag="lv" data-name="Latviešu">
+                                                                        <img src="https://flagcdn.com/24x18/lv.png" class="flag-icon" alt="Latviešu">
+                                                                        <span>Latviešu</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="lt" data-flag="lt" data-name="Lietuvių">
+                                                                        <img src="https://flagcdn.com/24x18/lt.png" class="flag-icon" alt="Lietuvių">
+                                                                        <span>Lietuvių</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="uk" data-flag="ua" data-name="Українська">
+                                                                        <img src="https://flagcdn.com/24x18/ua.png" class="flag-icon" alt="Українська">
+                                                                        <span>Українська</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="be" data-flag="by" data-name="Беларуская">
+                                                                        <img src="https://flagcdn.com/24x18/by.png" class="flag-icon" alt="Беларуская">
+                                                                        <span>Беларуская</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="sr" data-flag="rs" data-name="Српски">
+                                                                        <img src="https://flagcdn.com/24x18/rs.png" class="flag-icon" alt="Српски">
+                                                                        <span>Српски</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="mk" data-flag="mk" data-name="Македонски">
+                                                                        <img src="https://flagcdn.com/24x18/mk.png" class="flag-icon" alt="Македонски">
+                                                                        <span>Македонски</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="ka" data-flag="ge" data-name="ქართული">
+                                                                        <img src="https://flagcdn.com/24x18/ge.png" class="flag-icon" alt="ქართული">
+                                                                        <span>ქართული</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="hy" data-flag="am" data-name="Հայերեն">
+                                                                        <img src="https://flagcdn.com/24x18/am.png" class="flag-icon" alt="Հայերեն">
+                                                                        <span>Հայերեն</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="az" data-flag="az" data-name="Azərbaycan">
+                                                                        <img src="https://flagcdn.com/24x18/az.png" class="flag-icon" alt="Azərbaycan">
+                                                                        <span>Azərbaycan</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="kk" data-flag="kz" data-name="Қазақ">
+                                                                        <img src="https://flagcdn.com/24x18/kz.png" class="flag-icon" alt="Қазақ">
+                                                                        <span>Қазақ</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="uz" data-flag="uz" data-name="O'zbek">
+                                                                        <img src="https://flagcdn.com/24x18/uz.png" class="flag-icon" alt="O'zbek">
+                                                                        <span>O'zbek</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="tk" data-flag="tm" data-name="Türkmençe">
+                                                                        <img src="https://flagcdn.com/24x18/tm.png" class="flag-icon" alt="Türkmençe">
+                                                                        <span>Türkmençe</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="ky" data-flag="kg" data-name="Кыргызча">
+                                                                        <img src="https://flagcdn.com/24x18/kg.png" class="flag-icon" alt="Кыргызча">
+                                                                        <span>Кыргызча</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="tg" data-flag="tj" data-name="Тоҷикӣ">
+                                                                        <img src="https://flagcdn.com/24x18/tj.png" class="flag-icon" alt="Тоҷикӣ">
+                                                                        <span>Тоҷикӣ</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="fa" data-flag="ir" data-name="فارسی">
+                                                                        <img src="https://flagcdn.com/24x18/ir.png" class="flag-icon" alt="فارسی">
+                                                                        <span>فارسی</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="ps" data-flag="af" data-name="پښتو">
+                                                                        <img src="https://flagcdn.com/24x18/af.png" class="flag-icon" alt="پښتو">
+                                                                        <span>پښتو</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="ur" data-flag="pk" data-name="اردو">
+                                                                        <img src="https://flagcdn.com/24x18/pk.png" class="flag-icon" alt="اردو">
+                                                                        <span>اردو</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="sd" data-flag="pk" data-name="سنڌي">
+                                                                        <img src="https://flagcdn.com/24x18/pk.png" class="flag-icon" alt="سنڌي">
+                                                                        <span>سنڌي</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="bn" data-flag="bd" data-name="বাংলা">
+                                                                        <img src="https://flagcdn.com/24x18/bd.png" class="flag-icon" alt="বাংলা">
+                                                                        <span>বাংলা</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="ta" data-flag="in" data-name="தமிழ்">
+                                                                        <img src="https://flagcdn.com/24x18/in.png" class="flag-icon" alt="தமிழ்">
+                                                                        <span>தமிழ்</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="te" data-flag="in" data-name="తెలుగు">
+                                                                        <img src="https://flagcdn.com/24x18/in.png" class="flag-icon" alt="తెలుగు">
+                                                                        <span>తెలుగు</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="ml" data-flag="in" data-name="മലയാളം">
+                                                                        <img src="https://flagcdn.com/24x18/in.png" class="flag-icon" alt="മലയാളം">
+                                                                        <span>മലയാളം</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="kn" data-flag="in" data-name="ಕನ್ನಡ">
+                                                                        <img src="https://flagcdn.com/24x18/in.png" class="flag-icon" alt="ಕನ್ನಡ">
+                                                                        <span>ಕನ್ನಡ</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="gu" data-flag="in" data-name="ગુજરાતી">
+                                                                        <img src="https://flagcdn.com/24x18/in.png" class="flag-icon" alt="ગુજરાતી">
+                                                                        <span>ગુજરાતી</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="pa" data-flag="in" data-name="ਪੰਜਾਬੀ">
+                                                                        <img src="https://flagcdn.com/24x18/in.png" class="flag-icon" alt="ਪੰਜਾਬੀ">
+                                                                        <span>ਪੰਜਾਬੀ</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="mr" data-flag="in" data-name="मराठी">
+                                                                        <img src="https://flagcdn.com/24x18/in.png" class="flag-icon" alt="मराठी">
+                                                                        <span>मराठी</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="ne" data-flag="np" data-name="नेपाली">
+                                                                        <img src="https://flagcdn.com/24x18/np.png" class="flag-icon" alt="नेपाली">
+                                                                        <span>नेपाली</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="si" data-flag="lk" data-name="සිංහල">
+                                                                        <img src="https://flagcdn.com/24x18/lk.png" class="flag-icon" alt="සිංහල">
+                                                                        <span>සිංහල</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="my" data-flag="mm" data-name="မြန်မာ">
+                                                                        <img src="https://flagcdn.com/24x18/mm.png" class="flag-icon" alt="မြန်မာ">
+                                                                        <span>မြန်မာ</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="km" data-flag="kh" data-name="ខ្មែរ">
+                                                                        <img src="https://flagcdn.com/24x18/kh.png" class="flag-icon" alt="ខ្មែរ">
+                                                                        <span>ខ្មែរ</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="lo" data-flag="la" data-name="ລາວ">
+                                                                        <img src="https://flagcdn.com/24x18/la.png" class="flag-icon" alt="ລາວ">
+                                                                        <span>ລາວ</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="mn" data-flag="mn" data-name="Монгол">
+                                                                        <img src="https://flagcdn.com/24x18/mn.png" class="flag-icon" alt="Монгол">
+                                                                        <span>Монгол</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="jw" data-flag="id" data-name="Basa Jawa">
+                                                                        <img src="https://flagcdn.com/24x18/id.png" class="flag-icon" alt="Basa Jawa">
+                                                                        <span>Basa Jawa</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="su" data-flag="id" data-name="Basa Sunda">
+                                                                        <img src="https://flagcdn.com/24x18/id.png" class="flag-icon" alt="Basa Sunda">
+                                                                        <span>Basa Sunda</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="tl" data-flag="ph" data-name="Filipino">
+                                                                        <img src="https://flagcdn.com/24x18/ph.png" class="flag-icon" alt="Filipino">
+                                                                        <span>Filipino</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="sw" data-flag="ke" data-name="Kiswahili">
+                                                                        <img src="https://flagcdn.com/24x18/ke.png" class="flag-icon" alt="Kiswahili">
+                                                                        <span>Kiswahili</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="so" data-flag="so" data-name="Soomaali">
+                                                                        <img src="https://flagcdn.com/24x18/so.png" class="flag-icon" alt="Soomaali">
+                                                                        <span>Soomaali</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="am" data-flag="et" data-name="አማርኛ">
+                                                                        <img src="https://flagcdn.com/24x18/et.png" class="flag-icon" alt="አማርኛ">
+                                                                        <span>አማርኛ</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="ha" data-flag="ng" data-name="Hausa">
+                                                                        <img src="https://flagcdn.com/24x18/ng.png" class="flag-icon" alt="Hausa">
+                                                                        <span>Hausa</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="ig" data-flag="ng" data-name="Igbo">
+                                                                        <img src="https://flagcdn.com/24x18/ng.png" class="flag-icon" alt="Igbo">
+                                                                        <span>Igbo</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="yo" data-flag="ng" data-name="Yorùbá">
+                                                                        <img src="https://flagcdn.com/24x18/ng.png" class="flag-icon" alt="Yorùbá">
+                                                                        <span>Yorùbá</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="zu" data-flag="za" data-name="isiZulu">
+                                                                        <img src="https://flagcdn.com/24x18/za.png" class="flag-icon" alt="isiZulu">
+                                                                        <span>isiZulu</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="xh" data-flag="za" data-name="isiXhosa">
+                                                                        <img src="https://flagcdn.com/24x18/za.png" class="flag-icon" alt="isiXhosa">
+                                                                        <span>isiXhosa</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="af" data-flag="za" data-name="Afrikaans">
+                                                                        <img src="https://flagcdn.com/24x18/za.png" class="flag-icon" alt="Afrikaans">
+                                                                        <span>Afrikaans</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="st" data-flag="ls" data-name="Sesotho">
+                                                                        <img src="https://flagcdn.com/24x18/ls.png" class="flag-icon" alt="Sesotho">
+                                                                        <span>Sesotho</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="sn" data-flag="zw" data-name="Shona">
+                                                                        <img src="https://flagcdn.com/24x18/zw.png" class="flag-icon" alt="Shona">
+                                                                        <span>Shona</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="mg" data-flag="mg" data-name="Malagasy">
+                                                                        <img src="https://flagcdn.com/24x18/mg.png" class="flag-icon" alt="Malagasy">
+                                                                        <span>Malagasy</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="mi" data-flag="nz" data-name="Māori">
+                                                                        <img src="https://flagcdn.com/24x18/nz.png" class="flag-icon" alt="Māori">
+                                                                        <span>Māori</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="haw" data-flag="us" data-name="ʻŌlelo Hawaiʻi">
+                                                                        <img src="https://flagcdn.com/24x18/us.png" class="flag-icon" alt="ʻŌlelo Hawaiʻi">
+                                                                        <span>ʻŌlelo Hawaiʻi</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="iw" data-flag="il" data-name="עברית">
+                                                                        <img src="https://flagcdn.com/24x18/il.png" class="flag-icon" alt="עברית">
+                                                                        <span>עברית</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="yi" data-flag="il" data-name="יידיש">
+                                                                        <img src="https://flagcdn.com/24x18/il.png" class="flag-icon" alt="יידיש">
+                                                                        <span>יידיש</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="hmn" data-flag="cn" data-name="Hmong">
+                                                                        <img src="https://flagcdn.com/24x18/cn.png" class="flag-icon" alt="Hmong">
+                                                                        <span>Hmong</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="ku" data-flag="iq" data-name="Kurdî">
+                                                                        <img src="https://flagcdn.com/24x18/iq.png" class="flag-icon" alt="Kurdî">
+                                                                        <span>Kurdî</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="is" data-flag="is" data-name="Íslenska">
+                                                                        <img src="https://flagcdn.com/24x18/is.png" class="flag-icon" alt="Íslenska">
+                                                                        <span>Íslenska</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="ga" data-flag="ie" data-name="Gaeilge">
+                                                                        <img src="https://flagcdn.com/24x18/ie.png" class="flag-icon" alt="Gaeilge">
+                                                                        <span>Gaeilge</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="cy" data-flag="gb" data-name="Cymraeg">
+                                                                        <img src="https://flagcdn.com/24x18/gb.png" class="flag-icon" alt="Cymraeg">
+                                                                        <span>Cymraeg</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="mt" data-flag="mt" data-name="Malti">
+                                                                        <img src="https://flagcdn.com/24x18/mt.png" class="flag-icon" alt="Malti">
+                                                                        <span>Malti</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="sq" data-flag="al" data-name="Shqip">
+                                                                        <img src="https://flagcdn.com/24x18/al.png" class="flag-icon" alt="Shqip">
+                                                                        <span>Shqip</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="bs" data-flag="ba" data-name="Bosanski">
+                                                                        <img src="https://flagcdn.com/24x18/ba.png" class="flag-icon" alt="Bosanski">
+                                                                        <span>Bosanski</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="ca" data-flag="es" data-name="Català">
+                                                                        <img src="https://flagcdn.com/24x18/es.png" class="flag-icon" alt="Català">
+                                                                        <span>Català</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="ceb" data-flag="ph" data-name="Cebuano">
+                                                                        <img src="https://flagcdn.com/24x18/ph.png" class="flag-icon" alt="Cebuano">
+                                                                        <span>Cebuano</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="ny" data-flag="mw" data-name="Chichewa">
+                                                                        <img src="https://flagcdn.com/24x18/mw.png" class="flag-icon" alt="Chichewa">
+                                                                        <span>Chichewa</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="co" data-flag="fr" data-name="Corsu">
+                                                                        <img src="https://flagcdn.com/24x18/fr.png" class="flag-icon" alt="Corsu">
+                                                                        <span>Corsu</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="eu" data-flag="es" data-name="Euskara">
+                                                                        <img src="https://flagcdn.com/24x18/es.png" class="flag-icon" alt="Euskara">
+                                                                        <span>Euskara</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="eo" data-flag="un" data-name="Esperanto">
+                                                                        <img src="https://flagcdn.com/24x18/un.png" class="flag-icon" alt="Esperanto">
+                                                                        <span>Esperanto</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="fy" data-flag="nl" data-name="Frysk">
+                                                                        <img src="https://flagcdn.com/24x18/nl.png" class="flag-icon" alt="Frysk">
+                                                                        <span>Frysk</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="gl" data-flag="es" data-name="Galego">
+                                                                        <img src="https://flagcdn.com/24x18/es.png" class="flag-icon" alt="Galego">
+                                                                        <span>Galego</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="ht" data-flag="ht" data-name="Kreyòl Ayisyen">
+                                                                        <img src="https://flagcdn.com/24x18/ht.png" class="flag-icon" alt="Kreyòl Ayisyen">
+                                                                        <span>Kreyòl Ayisyen</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="lb" data-flag="lu" data-name="Lëtzebuergesch">
+                                                                        <img src="https://flagcdn.com/24x18/lu.png" class="flag-icon" alt="Lëtzebuergesch">
+                                                                        <span>Lëtzebuergesch</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="la" data-flag="va" data-name="Latina">
+                                                                        <img src="https://flagcdn.com/24x18/va.png" class="flag-icon" alt="Latina">
+                                                                        <span>Latina</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="sm" data-flag="ws" data-name="Gagana Samoa">
+                                                                        <img src="https://flagcdn.com/24x18/ws.png" class="flag-icon" alt="Gagana Samoa">
+                                                                        <span>Gagana Samoa</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="gd" data-flag="gb" data-name="Gàidhlig">
+                                                                        <img src="https://flagcdn.com/24x18/gb.png" class="flag-icon" alt="Gàidhlig">
+                                                                        <span>Gàidhlig</span>
+                                                                    </span>
+                                                                    <span class="custom-option" data-value="dv" data-flag="mv" data-name="ދިވެހި">
+                                                                        <img src="https://flagcdn.com/24x18/mv.png" class="flag-icon" alt="ދިވެހި">
+                                                                        <span>ދިވެހި</span>
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                            <!-- Hidden select for form compatibility -->
+                                                            <select id="subtitleLanguage" class="form-select" style="display: none;">
+                                                                <option value="" data-i18n="selectLanguage">Chọn ngôn ngữ phụ đề</option>
+                                                                <!-- Ngôn ngữ được sử dụng nhiều nhất - ưu tiên đầu tiên -->
+                                                                <option value="vi">Tiếng Việt</option>
+                                                                <option value="en">English</option>
+                                                                <option value="zh">中文 (简体)</option>
+                                                                <option value="zh-tw">中文 (繁體)</option>
+                                                                <option value="ja">日本語</option>
+                                                                <option value="ko">한국어</option>
+                                                                <option value="th">ไทย</option>
+                                                                <!-- Ngôn ngữ phổ biến khác -->
+                                                                <option value="es">Español</option>
+                                                                <option value="fr">Français</option>
+                                                                <option value="de">Deutsch</option>
+                                                                <option value="it">Italiano</option>
+                                                                <option value="pt">Português</option>
+                                                                <option value="ru">Русский</option>
+                                                                <option value="ar">العربية</option>
+                                                                <option value="hi">हिन्दी</option>
+                                                                <option value="id">Bahasa Indonesia</option>
+                                                                <option value="ms">Bahasa Melayu</option>
+                                                                <option value="tr">Türkçe</option>
+                                                                <option value="pl">Polski</option>
+                                                                <option value="nl">Nederlands</option>
+                                                                <option value="sv">Svenska</option>
+                                                                <option value="no">Norsk</option>
+                                                                <option value="da">Dansk</option>
+                                                                <option value="fi">Suomi</option>
+                                                                <option value="cs">Čeština</option>
+                                                                <option value="hu">Magyar</option>
+                                                                <option value="el">Ελληνικά</option>
+                                                                <option value="ro">Română</option>
+                                                                <option value="bg">Български</option>
+                                                                <option value="hr">Hrvatski</option>
+                                                                <option value="sk">Slovenčina</option>
+                                                                <option value="sl">Slovenščina</option>
+                                                                <option value="et">Eesti</option>
+                                                                <option value="lv">Latviešu</option>
+                                                                <option value="lt">Lietuvių</option>
+                                                                <option value="uk">Українська</option>
+                                                                <option value="be">Беларуская</option>
+                                                                <option value="sr">Српски</option>
+                                                                <option value="mk">Македонски</option>
+                                                                <option value="ka">ქართული</option>
+                                                                <option value="hy">Հայերեն</option>
+                                                                <option value="az">Azərbaycan</option>
+                                                                <option value="kk">Қазақ</option>
+                                                                <option value="uz">O'zbek</option>
+                                                                <option value="tk">Türkmençe</option>
+                                                                <option value="ky">Кыргызча</option>
+                                                                <option value="tg">Тоҷикӣ</option>
+                                                                <option value="fa">فارسی</option>
+                                                                <option value="ps">پښتو</option>
+                                                                <option value="ur">اردو</option>
+                                                                <option value="sd">سنڌي</option>
+                                                                <option value="bn">বাংলা</option>
+                                                                <option value="ta">தமிழ்</option>
+                                                                <option value="te">తెలుగు</option>
+                                                                <option value="ml">മലയാളം</option>
+                                                                <option value="kn">ಕನ್ನಡ</option>
+                                                                <option value="gu">ગુજરાતી</option>
+                                                                <option value="pa">ਪੰਜਾਬੀ</option>
+                                                                <option value="mr">मराठी</option>
+                                                                <option value="ne">नेपाली</option>
+                                                                <option value="si">සිංහල</option>
+                                                                <option value="my">မြန်မာ</option>
+                                                                <option value="km">ខ្មែរ</option>
+                                                                <option value="lo">ລາວ</option>
+                                                                <option value="mn">Монгол</option>
+                                                                <option value="jw">Basa Jawa</option>
+                                                                <option value="su">Basa Sunda</option>
+                                                                <option value="tl">Filipino</option>
+                                                                <option value="sw">Kiswahili</option>
+                                                                <option value="so">Soomaali</option>
+                                                                <option value="am">አማርኛ</option>
+                                                                <option value="ha">Hausa</option>
+                                                                <option value="ig">Igbo</option>
+                                                                <option value="yo">Yorùbá</option>
+                                                                <option value="zu">isiZulu</option>
+                                                                <option value="xh">isiXhosa</option>
+                                                                <option value="af">Afrikaans</option>
+                                                                <option value="st">Sesotho</option>
+                                                                <option value="sn">Shona</option>
+                                                                <option value="mg">Malagasy</option>
+                                                                <option value="mi">Māori</option>
+                                                                <option value="haw">ʻŌlelo Hawaiʻi</option>
+                                                                <option value="iw">עברית</option>
+                                                                <option value="yi">יידיש</option>
+                                                                <option value="hmn">Hmong</option>
+                                                                <option value="ku">Kurdî</option>
+                                                                <option value="is">Íslenska</option>
+                                                                <option value="ga">Gaeilge</option>
+                                                                <option value="cy">Cymraeg</option>
+                                                                <option value="mt">Malti</option>
+                                                                <option value="sq">Shqip</option>
+                                                                <option value="bs">Bosanski</option>
+                                                                <option value="ca">Català</option>
+                                                                <option value="ceb">Cebuano</option>
+                                                                <option value="ny">Chichewa</option>
+                                                                <option value="co">Corsu</option>
+                                                                <option value="eu">Euskara</option>
+                                                                <option value="eo">Esperanto</option>
+                                                                <option value="fy">Frysk</option>
+                                                                <option value="gl">Galego</option>
+                                                                <option value="ht">Kreyòl Ayisyen</option>
+                                                                <option value="lb">Lëtzebuergesch</option>
+                                                                <option value="la">Latina</option>
+                                                                <option value="sm">Gagana Samoa</option>
+                                                                <option value="gd">Gàidhlig</option>
+                                                                <option value="dv">ދިވެހި</option>
+                                                        </select>
+                                                        </div>
+                                                        <select id="subtitleFormat" class="form-select">
+                                                            <option value="srt">SRT</option>
+                                                            <option value="txt">TXT</option>
+                                                            <option value="vtt">VTT</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="download-buttons d-flex flex-column flex-sm-row gap-2">
+                                                        <button id="downloadSubtitleBtn" class="download-btn subtitle w-100 w-sm-auto mb-2 mb-sm-0"><i class="fas fa-closed-captioning"></i>
+                                                            <span data-i18n="downloadSubtitle">Tải Phụ Đề</span> <span class="spinner"></span>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <div class="download-content">
+                                                    <h3 data-i18n="quality">Độ phân giải video</h3>
+                                                    <div class="quality-options d-flex flex-column flex-sm-row gap-2 mb-2">
+                                                        <label class="me-2">
+                                                            <input type="radio" name="quality" value="high" checked="">
+                                                            <span data-i18n="highQuality">Cao (Full HD)</span>
+                                                        </label>
+                                                        <label class="me-2">
+                                                            <input type="radio" name="quality" value="medium">
+                                                            <span data-i18n="mediumQuality">Trung (HD)</span>
+                                                        </label>
+                                                        <label>
+                                                            <input type="radio" name="quality" value="low">
+                                                            <span data-i18n="lowQuality">Thấp (SD)</span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="download-buttons d-flex flex-column flex-sm-row gap-2">
+                                                        <button id="downloadVideoBtn" class="download-btn w-100 w-sm-auto mb-2 mb-sm-0"><i class="fas fa-video"></i>
+                                                            <span data-i18n="downloadVideo">Tải Video</span> <span class="spinner"></span>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <div class="download-content">
+                                                    <h3 data-i18n="audioFormat">Định dạng âm thanh</h3>
+                                                    <div class="audio-format-options d-flex flex-column flex-sm-row gap-2 mb-2">
+                                                        <label class="me-2">
+                                                            <input type="radio" name="audio-format" value="mp3" checked="">
+                                                            <span>MP3</span>
+                                                        </label>
+                                                        <label>
+                                                            <input type="radio" name="audio-format" value="wav">
+                                                            <span>WAV</span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="download-buttons d-flex flex-column flex-sm-row gap-2">
+                                                        <button id="downloadAudioBtn" class="download-btn audio w-100 w-sm-auto mb-2 mb-sm-0">
+                                                            <i class="fas fa-music"></i>
+                                                            <span data-i18n="downloadAudio">Tải Âm Thanh</span>
+                                                            <span class="spinner"></span>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="thumbnail-resolutions" id="thumbnailResolutions" style="display: none;">
+                                            <h4 data-i18n="thumbnailResTitle">Thumbnail Resolutions</h4>
+                                            <div class="thumbnail-list"></div>
+                                            <button id="downloadThumbnailBtn" class="download-btn thumbnail"><i class="fas fa-image"></i>
+                                                <span data-i18n="downloadThumbnail">Tải Thumbnail</span> <span class="spinner"></span></button>
+                                        </div>
+                                        <div id="result" class="result"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Thông tin cập nhật web -->
+                            <div class="card shadow-sm update-info">
+                                <h2><i class="fas fa-info-circle"></i> <span data-i18n="updateInfo">Thông Tin Cập
+                                        Nhật</span></h2>
+                                <div class="update-content">
+                                    <div class="update-item">
+                                        <span class="update-date" data-i18n="updateDate">30/05/2025</span>
+                                        <h3 data-i18n="updateVersion">Phiên bản Beta 1.0.0</h3>
+                                        <ul>
+                                            <li data-i18n="updateFeature1">Thêm tính năng tải phụ đề với nhiều ngôn ngữ
+                                            </li>
+                                            <li data-i18n="updateFeature2">Cải thiện chất lượng video tải về</li>
+                                            <li data-i18n="updateFeature3">Tối ưu hóa tốc độ tải xuống</li>
+                                            <li data-i18n="updateFeature4">Sửa lỗi và cải thiện giao diện</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Hướng dẫn sử dụng -->
+                            <div class="card shadow-sm usage-guide">
+                                <h2><i class="fas fa-book"></i> <span data-i18n="usageGuide">Hướng Dẫn Sử Dụng</span>
+                                </h2>
+                                <div class="guide-content">
+                                    <div class="guide-section">
+                                        <h3><i class="fas fa-play-circle"></i> <span data-i18n="downloadVideoGuide">Tải
+                                                Video</span>
+                                        </h3>
+                                        <ol>
+                                            <li data-i18n="downloadVideoStep1">Dán link video YouTube vào ô nhập liệu
+                                            </li>
+                                            <li data-i18n="downloadVideoStep2">Nhấn nút "Tải Ngay" để xem thông tin
+                                                video</li>
+                                            <li data-i18n="downloadVideoStep3">Chọn chất lượng video mong muốn</li>
+                                            <li data-i18n="downloadVideoStep4">Nhấn nút "Tải Video" để bắt đầu tải xuống
+                                            </li>
+                                        </ol>
+                                    </div>
+                                    <div class="guide-section">
+                                        <h3><i class="fas fa-music"></i> <span data-i18n="downloadAudioGuide">Tải Âm Thanh</span></h3>
+                                        <ol>
+                                            <li data-i18n="downloadAudioStep1">Dán link video YouTube vào ô nhập liệu</li>
+                                            <li data-i18n="downloadAudioStep2">Nhấn nút "Tải Ngay" để xem thông tin video</li>
+                                            <li data-i18n="downloadAudioStep3">Chọn định dạng âm thanh (MP3 hoặc WAV)</li>
+                                            <li data-i18n="downloadAudioStep4">Nhấn nút "Tải Âm Thanh" để tải file về máy</li>
+                                        </ol>
+                                    </div>
+                                    <div class="guide-section">
+                                        <h3><i class="fas fa-closed-captioning"></i> <span data-i18n="downloadSubtitleGuide">Tải Phụ
+                                                Đề</span></h3>
+                                        <ol>
+                                            <li data-i18n="downloadSubtitleStep1">Dán link video YouTube vào ô nhập liệu
+                                            </li>
+                                            <li data-i18n="downloadSubtitleStep2">Nhấn nút "Tải Ngay" để xem thông tin
+                                                video</li>
+                                            <li data-i18n="downloadSubtitleStep3">Chọn ngôn ngữ phụ đề từ danh sách</li>
+                                            <li data-i18n="downloadSubtitleStep4">Chọn định dạng phụ đề (SRT, TXT, VTT)
+                                            </li>
+                                            <li data-i18n="downloadSubtitleStep5">Nhấn nút "Tải Phụ Đề" để tải xuống
+                                            </li>
+                                        </ol>
+                                    </div>
+                                    <div class="guide-section">
+                                        <h3><i class="fas fa-image"></i> <span data-i18n="downloadThumbnailGuide">Tải
+                                                Thumbnail</span></h3>
+                                        <ol>
+                                            <li data-i18n="downloadThumbnailStep1">Dán link video YouTube vào ô nhập
+                                                liệu</li>
+                                            <li data-i18n="downloadThumbnailStep2">Nhấn nút "Tải Ngay" để xem thông tin
+                                                video</li>
+                                            <li data-i18n="downloadThumbnailStep3">Chọn độ phân giải thumbnail mong muốn
+                                            </li>
+                                            <li data-i18n="downloadThumbnailStep4">Nhấn nút "Tải Thumbnail" để tải xuống
+                                            </li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+                <!-- Main Bottom Ad -->
+                <div id="mainBottomAd"></div>
+            </div>
+            <!-- Right Sidebar Ad (Desktop Only) -->
+            <div class="col-lg-2 d-none d-lg-block">
+                <div class="sticky-top" style="top: 100px;">
+                    <div class="ad-container right-ad"><div class="ad-content" id="right1"></div></div>
+                    <div class="ad-container right-ad"><div class="ad-content" id="right2"></div></div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer Ad -->
+        <div id="footerAd"></div>
+        <!-- Floating Ads (out-of-screen) -->
+        <div id="floatingLeftAd" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:9999;"></div>
+        <div id="floatingRightAd" style="position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:9999;"></div>
+        <div id="floatingBottomAd" style="position:fixed;left:0;right:0;bottom:0;z-index:9999;text-align:center;"></div>
+        <!-- Footer -->
+        <footer class="bg-light text-center py-3 mt-5">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="copyright" data-i18n="copyright">2025 © Y2TubeX Beta <span id="platformIcon"></span></div>
+                    <div class="footer-links">
+                        <a href="privacy-policy.html" id="privacyPolicyLink" target="_blank" data-i18n="privacyPolicy">Privacy Policy</a>
+                        <span class="separator">|</span>
+                        <a href="terms-of-service.html" id="termsOfServiceLink" target="_blank" data-i18n="termsOfService">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bootstrap Modal cho thông báo lỗi -->
+    <div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="errorModalLabel">
+                        <i class="fas fa-exclamation-triangle text-danger me-2"></i>
+                        <span id="errorModalTitle" data-i18n="errorModalTitle">Lỗi</span>
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="errorModalMessage" data-i18n="errorModalMessage">Có lỗi xảy ra!</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="closeBtn">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Modal cho tiến trình tải -->
+    <div class="modal fade" id="progressModal" tabindex="-1" aria-labelledby="progressModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered position-relative">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="progressModalLabel">
+                        <i class="fas fa-spinner fa-spin text-primary me-2"></i>
+                        <span id="progressModalTitle" data-i18n="progressModalTitle">Đang tải...</span>
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="progress-wrapper">
+                        <div class="progress-container">
+                            <div class="progress" style="height: 20px;">
+                                <div class="progress-bar progress-bar-striped progress-bar-animated" id="progressBar" role="progressbar" style="width: 0%">
+                                    <span id="progressText">0%</span>
+                                </div>
+                            </div>
+                            <div class="progress-status mt-2" id="progressStatus" data-i18n="progressStatus">Đang chuẩn bị tải...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Modal cho popup download -->
+    <div class="modal fade" id="downloadModal" tabindex="-1" aria-labelledby="downloadModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered position-relative">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="downloadModalLabel">
+                        <i class="fas fa-download text-success me-2"></i>
+                        <span id="downloadModalTitle" data-i18n="downloadModalTitle">Tải hoàn tất!</span>
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="downloadModalMessage" data-i18n="downloadModalMessage">Nhấn nút bên dưới để tải file.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="closeBtn">Đóng</button>
+                    <button type="button" class="btn btn-success" id="downloadConfirmBtn">
+                        <i class="fas fa-download me-2"></i><span data-i18n="downloadBtn">Download</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js" crossorigin="anonymous"></script>
+
+    <!-- Google Translate Widget -->
+    <!-- <div id="google_translate_element" style="display:none;"></div> -->
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <!-- Custom JS -->
+    <script src="js/theme.js" crossorigin="anonymous"></script>    
+    <!-- Nhúng script xử lý quảng cáo và SEO meta -->
+    <script src="js/ads-seo.js" crossorigin="anonymous"></script>
+</body></html>

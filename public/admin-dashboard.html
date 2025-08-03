@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Admin Dashboard - Y2TubeX</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <style>
+    body { font-family: Arial; background: #f5f5f5; }
+    .dashboard { max-width: 900px; margin: 40px auto; background: #fff; padding: 32px 24px; border-radius: 8px; box-shadow: 0 2px 8px #0001; }
+    .dashboard h2 { text-align: center; margin-bottom: 24px; }
+    .section { margin-bottom: 32px; }
+    .logout-btn { float: right; background: #d32f2f; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+    .admin-info { float: left; color: #1976d2; font-weight: bold; }
+    .clearfix { clear: both; }
+    .card { background: #f0f4f8; border-radius: 6px; padding: 16px; margin-bottom: 16px; }
+    .online-indicator { 
+      display: inline-block; 
+      width: 8px; 
+      height: 8px; 
+      background: #4caf50; 
+      border-radius: 50%; 
+      margin-right: 8px; 
+      animation: pulse 2s infinite; 
+    }
+    .update-indicator {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: #1976d2;
+      border-radius: 50%;
+      margin-left: 8px;
+      animation: updatePulse 4s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+    @keyframes updatePulse {
+      0% { opacity: 0.3; }
+      50% { opacity: 1; }
+      100% { opacity: 0.3; }
+    }
+  </style>
+<!-- Thêm media queries cho responsive mobile -->
+  <style>
+  @media (max-width: 768px) {
+    .dashboard {
+      max-width: 100vw;
+      margin: 0;
+      padding: 12px 2vw;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .dashboard h2 {
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+    }
+    .section.card {
+      padding: 10px 6px;
+      margin-bottom: 18px;
+      border-radius: 6px;
+    }
+    .logout-btn, .admin-info {
+      float: none;
+      display: block;
+      width: 100%;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .clearfix { display: none; }
+    .card h3 { font-size: 1.1rem; }
+    #logContent, #terminalContent {
+      font-size: 12px;
+      max-height: 120px;
+      padding: 4px;
+    }
+    #vpsInfoContent { font-size: 12px; }
+    table {
+      display: block;
+      overflow-x: auto;
+      width: 100%;
+      font-size: 13px;
+    }
+    th, td {
+      white-space: nowrap;
+      padding: 4px 8px;
+    }
+    button, input, textarea {
+      font-size: 15px !important;
+      padding: 8px 10px !important;
+    }
+  }
+  @media (max-width: 480px) {
+    .dashboard {
+      padding: 4px 0;
+    }
+    .section.card {
+      padding: 6px 2px;
+      margin-bottom: 12px;
+      border-radius: 4px;
+    }
+    .dashboard h2 { font-size: 1.1rem; }
+    .card h3 { font-size: 1rem; }
+    #logContent, #terminalContent {
+      font-size: 11px;
+      max-height: 80px;
+      padding: 2px;
+    }
+    #vpsInfoContent { font-size: 11px; }
+    button, input, textarea {
+      font-size: 13px !important;
+      padding: 6px 6px !important;
+    }
+  }
+  </style>
+  <!-- Bổ sung style cho bảng quảng cáo trên PC -->
+  <style>
+    #adsSection table {
+      width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px #0001;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: #fff;
+    }
+    #adsSection th, #adsSection td {
+      padding: 10px 8px;
+      font-size: 15px;
+    }
+    #adsSection th {
+      background: #1976d2;
+      color: #fff;
+    }
+    #adsSection tr {
+      background: #fff;
+    }
+    #adsSection tr:nth-child(even) {
+      background: #f5f5f5;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <div>
+      <span class="admin-info" id="adminName"></span>
+      <button class="logout-btn" onclick="logout()">Đăng xuất</button>
+      <div class="clearfix"></div>
+    </div>
+    <h2>
+      Admin Dashboard
+      <span class="update-indicator" title="Tự động cập nhật mỗi 4 giây"></span>
+      <button id="toggleNotifications" style="float:right;background:#1976d2;color:#fff;border:none;padding:4px 8px;border-radius:4px;font-size:12px;cursor:pointer;" title="Tắt/bật thông báo cập nhật">
+        🔔
+      </button>
+    </h2>
+    <div class="section card" id="statsSection">
+      <h3>
+        Thống kê truy cập
+        <button id="resetStatsBtn" style="float:right;background:#d32f2f;color:#fff;border:none;padding:6px 14px;border-radius:6px;font-size:14px;font-weight:bold;cursor:pointer;margin-left:10px;">
+          <i class="fas fa-sync-alt"></i> Reset
+        </button>
+      </h3>
+      <div id="statsContent">Đang tải...</div>
+    </div>
+    <div class="section card" id="onlineUsersSection">
+      <h3>Người dùng online hiện tại</h3>
+      <div id="onlineUsersContent">Đang tải...</div>
+    </div>
+    <div class="section card" id="logsInfoSection">
+      <h3>Thông tin Logs & Dọn dẹp</h3>
+      <div id="logsInfoContent">Đang tải...</div>
+    </div>
+    <div class="section card" id="logSection">
+      <h3>Realtime Log</h3>
+      <div id="logContent" style="max-height:200px;overflow:auto;font-size:13px;background:#222;color:#eee;padding:8px;border-radius:4px;">Đang tải...</div>
+    </div>
+    <!-- Thêm khu vực terminal realtime -->
+    <div class="section card" id="terminalSection">
+      <h3>Terminal Ubuntu (Realtime)</h3>
+      <div id="terminalContent" style="max-height:200px;overflow:auto;font-size:13px;background:#111;color:#0f0;padding:8px;border-radius:4px;">Đang tải...</div>
+    </div>
+    <!-- Thêm khu vực VPS info -->
+    <div class="section card" id="vpsInfoSection">
+      <h3>Thông tin VPS (RAM, CPU, Ổ đĩa)</h3>
+      <div id="vpsInfoContent" style="font-size:14px;">Đang tải...</div>
+    </div>
+    <!-- Thêm khu vực kiểm tra tốc độ mạng -->
+    <div class="section card" id="networkSpeedSection">
+      <h3>Kiểm tra tốc độ mạng VPS</h3>
+      <div style="font-size:12px;color:#666;margin-bottom:8px;">
+        <i class="fas fa-info-circle"></i> Nhấn nút "🔄 Kiểm tra lại" để cập nhật thông tin mới
+      </div>
+      <div id="networkSpeedContent" style="font-size:14px;">Đang tải...</div>
+    </div>
+    <div class="section card" id="adsSection">
+      <h3>Quản lý quảng cáo</h3>
+      <div id="adsContent">(Chức năng sẽ bổ sung)</div>
+    </div>
+    <div class="section card" id="seoSection">
+      <h3>Công cụ SEO</h3>
+      <div id="seoContent">(Chức năng sẽ bổ sung)</div>
+    </div>
+  </div>
+  <script>
+    // BỎ kiểm tra token và xác thực đăng nhập, cho phép truy cập dashboard trực tiếp
+    // Gọi API xác thực token và lấy tên admin
+    // fetch('/api/admin/protected', {
+    //   headers: { 'Authorization': 'Bearer ' + token }
+    // })
+    // .then(res => res.json())
+    // .then(data => {
+    //   if (data.user && data.user.username) {
+    //     document.getElementById('adminName').textContent = 'Xin chào, ' + data.user.username;
+    //   } else {
+    //     localStorage.removeItem('adminToken');
+    //     window.location.href = '/admin-login.html';
+    //   }
+    // })
+    // .catch(() => {
+    //   localStorage.removeItem('adminToken');
+    //   window.location.href = '/admin-login.html';
+    // });
+
+    // Đăng xuất
+    function logout() {
+      localStorage.removeItem('adminToken');
+      window.location.href = '/admin-login.html';
+    }
+
+    // Tải thống kê
+    const token = localStorage.getItem('adminToken'); // Lấy token từ localStorage
+    
+    // Kiểm tra token và chuyển hướng nếu không hợp lệ
+    if (!token) {
+      window.location.href = '/admin-login.html';
+    }
+    
+    // Hàm kiểm tra token có hợp lệ không
+    async function checkToken() {
+      try {
+        const res = await fetch('/api/admin/stats', {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        if (res.status === 401) {
+          localStorage.removeItem('adminToken');
+          window.location.href = '/admin-login.html';
+          return false;
+        }
+        return true;
+      } catch (error) {
+        console.error('Lỗi kiểm tra token:', error);
+        return false;
+      }
+    }
+    
+    // Kiểm tra token khi trang load
+    checkToken();
+    
+    // Hệ thống quản lý interval để tránh tạo nhiều interval cùng lúc
+    const intervals = {
+      stats: null,
+      onlineUsers: null,
+      logsInfo: null
+    };
+    
+    // Hàm dọn dẹp interval
+    function clearAllIntervals() {
+      Object.values(intervals).forEach(interval => {
+        if (interval) clearInterval(interval);
+      });
+    }
+    
+    // Hàm khởi tạo tất cả interval
+    function initializeAllIntervals() {
+      // Dọn dẹp interval cũ trước
+      clearAllIntervals();
+      
+      // Khởi tạo interval mới
+      intervals.stats = setInterval(() => {
+        loadStats();
+        showUpdateNotification('Thống kê đã được cập nhật');
+      }, 4000);
+      intervals.onlineUsers = setInterval(() => {
+        loadOnlineUsers();
+        showUpdateNotification('Người dùng online đã được cập nhật');
+      }, 4000);
+      intervals.logsInfo = setInterval(() => {
+        loadLogsInfo();
+        showUpdateNotification('Thông tin logs đã được cập nhật');
+      }, 4000);
+    }
+    
+    // Biến để kiểm soát thông báo
+    let notificationsEnabled = localStorage.getItem('adminNotifications') !== 'false';
+    
+    // Hàm hiển thị thông báo cập nhật
+    function showUpdateNotification(message) {
+      if (!notificationsEnabled) return;
+      
+      // Tạo notification element nếu chưa có
+      let notification = document.getElementById('updateNotification');
+      if (!notification) {
+        notification = document.createElement('div');
+        notification.id = 'updateNotification';
+        notification.style.cssText = `
+          position: fixed;
+          top: 20px;
+          right: 20px;
+          background: #4caf50;
+          color: white;
+          padding: 8px 16px;
+          border-radius: 4px;
+          font-size: 12px;
+          z-index: 1000;
+          opacity: 0;
+          transition: opacity 0.3s;
+        `;
+        document.body.appendChild(notification);
+      }
+      
+      // Hiển thị thông báo
+      notification.textContent = message;
+      notification.style.opacity = '1';
+      
+      // Ẩn thông báo sau 2 giây
+      setTimeout(() => {
+        notification.style.opacity = '0';
+      }, 2000);
+    }
+    
+    if (token) { // Nếu có token, thực hiện các hành động cần xác thực
+      function renderStatCard(label, value, color) {
+        return `<div style="display:inline-block;background:${color};color:#fff;padding:12px 24px;border-radius:8px;font-size:18px;font-weight:bold;margin:0 12px 12px 0;min-width:120px;text-align:center;box-shadow:0 2px 8px #0002;">${label}<br><span style='font-size:28px;'>${value}</span></div>`;
+      }
+      function loadStats() {
+        fetch('/api/admin/stats', {
+          headers: { 'Authorization': 'Bearer ' + token }
+        })
+        .then(res => {
+          if (res.status === 401) {
+            localStorage.removeItem('adminToken');
+            window.location.href = '/admin-login.html';
+            return;
+          }
+          return res.json();
+        })
+        .then(data => {
+          if (!data) return;
+          const statsContent = document.getElementById('statsContent');
+          // Thêm số liệu tải video
+          const totalVideo = data.totalVideo || 0;
+          statsContent.innerHTML =
+            renderStatCard('Lượt truy cập', data.totalVisit, '#1976d2') +
+            renderStatCard('Tải phụ đề', data.totalSubtitle, '#388e3c') +
+            renderStatCard('Tải âm thanh', data.totalAudio, '#fbc02d') +
+            renderStatCard('Tải video', totalVideo, '#e57373') +
+            renderStatCard('Người dùng online', data.onlineUsersCount || 0, '#9c27b0');
+          // Bảng thống kê theo ngày
+          let byDayRows = Object.entries(data.byDay)
+            .sort((a, b) => b[0].localeCompare(a[0]) * -1)
+            .map(([day, v], i) =>
+              `<tr style='background:${i%2?'#f5f5f5':'#fff'};'><td>${day}</td><td>${v.visit}</td><td>${v.subtitle}</td><td>${v.audio}</td><td>${v.video||0}</td></tr>`
+            ).join('');
+          // Thống kê theo tháng
+          const byMonth = {};
+          Object.entries(data.byDay).forEach(([day, v]) => {
+            const month = day.slice(0,7); // yyyy-mm
+            if (!byMonth[month]) byMonth[month] = { visit:0, subtitle:0, audio:0, video:0 };
+            byMonth[month].visit += v.visit;
+            byMonth[month].subtitle += v.subtitle;
+            byMonth[month].audio += v.audio;
+            byMonth[month].video += v.video||0;
+          });
+          let byMonthRows = Object.entries(byMonth)
+            .sort((a, b) => b[0].localeCompare(a[0]))
+            .map(([month, v], i) =>
+              `<tr style='background:${i%2?'#f5f5f5':'#fff'};'><td>${month}</td><td>${v.visit}</td><td>${v.subtitle}</td><td>${v.audio}</td><td>${v.video}</td></tr>`
+            ).join('');
+          statsContent.innerHTML +=
+            `<div style='margin-top:18px;'>
+              <b>Thống kê theo ngày:</b>
+              <table style='width:100%;border-collapse:collapse;margin-top:6px;font-size:15px;'>
+                <tr style='background:#1976d2;color:#fff;'><th>Ngày</th><th>Truy cập</th><th>Phụ đề</th><th>Âm thanh</th><th>Video</th></tr>
+                ${byDayRows}
+              </table>
+            </div>`;
+          statsContent.innerHTML +=
+            `<div style='margin-top:18px;'>
+              <b>Thống kê theo tháng:</b>
+              <table style='width:100%;border-collapse:collapse;margin-top:6px;font-size:15px;'>
+                <tr style='background:#388e3c;color:#fff;'><th>Tháng</th><th>Truy cập</th><th>Phụ đề</th><th>Âm thanh</th><th>Video</th></tr>
+                ${byMonthRows}
+              </table>
+            </div>`;
+        });
+      }
+      loadStats();
+
+      // Xử lý nút reset thống kê
+      document.getElementById('resetStatsBtn').onclick = async function() {
+        if (!confirm('Bạn chắc chắn muốn reset toàn bộ thông số thống kê?')) return;
+        const btn = this;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-sync-alt fa-spin"></i> Đang reset...';
+        try {
+          const res = await fetch('/api/admin/stats/reset', {
+            method: 'POST',
+            headers: { 'Authorization': 'Bearer ' + token }
+          });
+          if (res.ok) {
+            showUpdateNotification('Đã reset thống kê thành công!');
+            loadStats();
+          } else {
+            showUpdateNotification('Lỗi reset thống kê!');
+          }
+        } catch (e) {
+          showUpdateNotification('Lỗi kết nối khi reset!');
+        }
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-sync-alt"></i> Reset';
+      };
+      
+      // Load thống kê người dùng online
+      function loadOnlineUsers() {
+        fetch('/api/admin/online-users', {
+          headers: { 'Authorization': 'Bearer ' + token }
+        })
+        .then(res => res.json())
+        .then(data => {
+          const onlineUsersContent = document.getElementById('onlineUsersContent');
+          if (data.count === 0) {
+            onlineUsersContent.innerHTML = '<div style="text-align:center;color:#888;font-size:16px;margin:18px 0;">Hiện tại không có người dùng online.</div>';
+            return;
+          }
+          
+          let usersHtml = `<div style="margin-bottom:12px;">
+            <span style="font-size:18px;font-weight:bold;color:#9c27b0;">
+              <span class="online-indicator"></span>
+              <i class="fas fa-users"></i> ${data.count} người dùng online
+            </span>
+            <span style="float:right;font-size:12px;color:#666;">
+              Cập nhật: ${new Date(data.timestamp).toLocaleTimeString('vi-VN')}
+            </span>
+          </div>`;
+          
+          usersHtml += '<div style="overflow-x:auto;">';
+          usersHtml += '<table style="width:100%;background:#fff;border-radius:8px;box-shadow:0 2px 8px #0001;border-collapse:separate;border-spacing:0;">';
+          usersHtml += '<tr style="background:#9c27b0;color:#fff;"><th style="padding:10px 8px;border-top-left-radius:8px;">IP</th><th>Lần cuối hoạt động</th><th>Thời gian trước</th></tr>';
+          
+          data.users.forEach((user, index) => {
+            usersHtml += `<tr style="background:${index%2?'#f8f9fa':'#fff'};">
+              <td style="padding:8px 6px;font-weight:500;color:#9c27b0;">${user.ip}</td>
+              <td style="color:#555;">${user.lastSeen}</td>
+              <td style="color:#666;font-size:13px;">${user.timeAgo}</td>
+            </tr>`;
+          });
+          
+          usersHtml += '</table></div>';
+          onlineUsersContent.innerHTML = usersHtml;
+        })
+        .catch(error => {
+          document.getElementById('onlineUsersContent').innerHTML = '<div style="color:#d32f2f;">Lỗi khi tải thống kê người dùng online.</div>';
+        });
+      }
+      
+      loadOnlineUsers();
+      
+      // Load thông tin logs và dọn dẹp
+      function loadLogsInfo() {
+        fetch('/api/admin/logs-stats', {
+          headers: { 'Authorization': 'Bearer ' + token }
+        })
+        .then(res => {
+          if (res.status === 401) {
+            localStorage.removeItem('adminToken');
+            window.location.href = '/admin-login.html';
+            return;
+          }
+          return res.json();
+        })
+        .then(data => {
+          if (!data) return;
+          const logsInfoContent = document.getElementById('logsInfoContent');
+          
+          let logsHtml = `<div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:16px;">`;
+          
+          // Cards thống kê
+          logsHtml += `<div style="flex:1;min-width:120px;background:#fff;border-radius:8px;padding:12px;box-shadow:0 2px 4px #0001;">
+            <div style="font-size:14px;color:#666;">Tổng file</div>
+            <div style="font-size:24px;font-weight:bold;color:#1976d2;">${data.logStats.totalFiles}</div>
+          </div>`;
+          
+          logsHtml += `<div style="flex:1;min-width:120px;background:#fff;border-radius:8px;padding:12px;box-shadow:0 2px 4px #0001;">
+            <div style="font-size:14px;color:#666;">Combined logs</div>
+            <div style="font-size:24px;font-weight:bold;color:#388e3c;">${data.logStats.combinedLogs}</div>
+          </div>`;
+          
+          logsHtml += `<div style="flex:1;min-width:120px;background:#fff;border-radius:8px;padding:12px;box-shadow:0 2px 4px #0001;">
+            <div style="font-size:14px;color:#666;">Error logs</div>
+            <div style="font-size:24px;font-weight:bold;color:#d32f2f;">${data.logStats.errorLogs}</div>
+          </div>`;
+          
+          logsHtml += `<div style="flex:1;min-width:120px;background:#fff;border-radius:8px;padding:12px;box-shadow:0 2px 4px #0001;">
+            <div style="font-size:14px;color:#666;">Audit logs</div>
+            <div style="font-size:24px;font-weight:bold;color:#fbc02d;">${data.logStats.auditLogs}</div>
+          </div>`;
+          
+          logsHtml += `<div style="flex:1;min-width:120px;background:#fff;border-radius:8px;padding:12px;box-shadow:0 2px 4px #0001;">
+            <div style="font-size:14px;color:#666;">Dung lượng</div>
+            <div style="font-size:24px;font-weight:bold;color:#9c27b0;">${data.logStats.totalSizeMB} MB</div>
+          </div>`;
+          
+          logsHtml += `</div>`;
+          
+          // Thông tin dọn dẹp
+          logsHtml += `<div style="background:#fff;border-radius:8px;padding:16px;box-shadow:0 2px 4px #0001;">
+            <div style="font-size:16px;font-weight:bold;margin-bottom:12px;color:#333;">
+              <i class="fas fa-broom"></i> Thông tin dọn dẹp tự động
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;font-size:14px;">
+              <div><strong>Thời gian lưu trữ:</strong> ${data.cleanupInfo.retentionDays} ngày</div>
+              <div><strong>File cũ (>3 ngày):</strong> <span style="color:${data.logStats.oldFiles > 0 ? '#d32f2f' : '#388e3c'};">${data.logStats.oldFiles}</span></div>
+              <div><strong>Lần dọn dẹp tiếp theo:</strong> ${new Date(data.cleanupInfo.nextCleanup).toLocaleString('vi-VN')}</div>
+              <div><strong>Lần dọn dẹp cuối:</strong> ${data.cleanupInfo.lastCleanup}</div>
+            </div>
+          </div>`;
+          
+          logsInfoContent.innerHTML = logsHtml;
+        })
+        .catch(error => {
+          document.getElementById('logsInfoContent').innerHTML = '<div style="color:#d32f2f;">Lỗi khi tải thông tin logs.</div>';
+        });
+      }
+      
+      loadLogsInfo();
+      
+      // Khởi tạo tất cả interval sau khi load xong dữ liệu
+      initializeAllIntervals();
+      
+      // Xử lý nút toggle notifications
+      document.getElementById('toggleNotifications').addEventListener('click', function() {
+        notificationsEnabled = !notificationsEnabled;
+        localStorage.setItem('adminNotifications', notificationsEnabled);
+        this.textContent = notificationsEnabled ? '🔔' : '🔕';
+        this.title = notificationsEnabled ? 'Tắt thông báo cập nhật' : 'Bật thông báo cập nhật';
+        
+        // Hiển thị thông báo xác nhận
+        if (notificationsEnabled) {
+          showUpdateNotification('Đã bật thông báo cập nhật');
+        }
+      });
+      
+      // Cập nhật trạng thái nút ban đầu
+      const toggleBtn = document.getElementById('toggleNotifications');
+      toggleBtn.textContent = notificationsEnabled ? '🔔' : '🔕';
+      toggleBtn.title = notificationsEnabled ? 'Tắt thông báo cập nhật' : 'Bật thông báo cập nhật';
+      // Realtime log bằng SSE
+      function startLogStream() {
+        const logContent = document.getElementById('logContent');
+        logContent.innerHTML = '';
+        // Hiển thị không giới hạn số dòng log
+        const es = new EventSource('/api/admin/logs/stream?token=' + encodeURIComponent(token));
+        es.onmessage = (event) => {
+          // Xử lý từng dòng log, thêm thời gian nếu có
+          const lines = event.data.split('\\n');
+          lines.forEach(line => {
+            if (!line.trim()) return;
+            // Tìm thời gian đầu dòng (ví dụ: Jul 25 00:00:18 ...)
+            const timeMatch = line.match(/^(\w{3} \d{2} \d{2}:\d{2}:\d{2}) (.*)$/);
+            if (timeMatch) {
+              logContent.innerHTML += `<div><span style='color:#ffd54f;font-weight:bold;'>${timeMatch[1]}</span> <span style='color:#fff;'>${timeMatch[2]}</span></div>`;
+            } else {
+              logContent.innerHTML += `<div style='color:#fff;'>${line}</div>`;
+            }
+          });
+          logContent.scrollTop = logContent.scrollHeight;
+        };
+        es.onerror = () => {
+          logContent.innerHTML += '<div style="color:#f44336;">[Mất kết nối log realtime]</div>';
+          es.close();
+        };
+      }
+      startLogStream();
+    } else {
+      document.getElementById('statsContent').textContent = 'Bạn cần đăng nhập để xem thống kê và log.';
+      document.getElementById('logContent').textContent = 'Bạn cần đăng nhập để xem log realtime.';
+    }
+
+    // Quản lý quảng cáo
+    function loadAds() {
+      const token = localStorage.getItem('adminToken');
+      if (!token) {
+        document.getElementById('adsContent').innerHTML = 'Bạn cần đăng nhập để quản lý quảng cáo.';
+        return;
+      }
+      fetch('/api/admin/ads', {
+        headers: { 'Authorization': 'Bearer ' + token }
+      })
+      .then(res => res.json())
+      .then(ads => {
+        const adsContent = document.getElementById('adsContent');
+        if (!ads.length) {
+          adsContent.innerHTML = `<div style='text-align:center;color:#888;font-size:16px;margin:18px 0;'>Chưa có quảng cáo nào. <br><button onclick="showAdForm()" style="margin-top:12px;background:#388e3c;color:#fff;padding:8px 18px;border:none;border-radius:6px;font-size:15px;font-weight:bold;cursor:pointer;"><i class='fas fa-plus'></i> Thêm quảng cáo</button></div>`;
+          return;
+        }
+        adsContent.innerHTML = `
+          <div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;'>
+            <span style='font-size:1.1rem;font-weight:bold;color:#1976d2;'><i class="fas fa-bullhorn"></i> Danh sách quảng cáo</span>
+            <button onclick="showAdForm()" style="background:#388e3c;color:#fff;padding:8px 18px;border:none;border-radius:6px;font-size:15px;font-weight:bold;cursor:pointer;"><i class='fas fa-plus'></i> Thêm quảng cáo</button>
+          </div>
+          <div style='overflow-x:auto;'>
+          <table style="width:100%;background:#fff;border-radius:8px;box-shadow:0 2px 8px #0001;border-collapse:separate;border-spacing:0;">
+            <tr style='background:#1976d2;color:#fff;'>
+              <th style='padding:10px 8px;border-top-left-radius:8px;'>Tên</th>
+              <th>Vị trí</th>
+              <th>Bật</th>
+              <th>Hành động</th>
+            </tr>
+            ${ads.map(ad => {
+              // Map vị trí sang tên thân thiện
+              const posLabels = {
+                'header': 'Header (Mobile)',
+                'footer': 'Footer',
+                'left1': 'Sidebar trái 1 (PC)',
+                'left2': 'Sidebar trái 2 (PC)',
+                'right1': 'Sidebar phải 1 (PC)',
+                'right2': 'Sidebar phải 2 (PC)',
+                'main_top': 'Trên nội dung',
+                'main_bottom': 'Dưới nội dung',
+                'modal_header': 'Popup Header (PC)',
+                'modal_footer': 'Popup Footer (PC)',
+                'modal_left': 'Popup Trái (PC)',
+                'modal_right': 'Popup Phải (PC)'
+              };
+              let posText = '';
+              if(Array.isArray(ad.positions)) {
+                posText = ad.positions.map(p => posLabels[p]||p).join(', ');
+              } else if(ad.position) {
+                posText = posLabels[ad.position]||ad.position;
+              } else {
+                posText = '<span style="color:#aaa">Không rõ</span>';
+              }
+              return `
+                <tr style='background:${ad.enabled ? '#e8f5e9' : '#fff'};'>
+                  <td style='padding:8px 6px;font-weight:500;color:#1976d2;'>${ad.name}</td>
+                  <td style='color:#555;'>${posText}</td>
+                  <td style='text-align:center;'><label style='display:inline-flex;align-items:center;gap:6px;cursor:pointer;'><input type="checkbox" ${ad.enabled ? 'checked' : ''} onchange="toggleAd('${ad.id}', this.checked)" style="accent-color:#388e3c;width:20px;height:20px;"> <span style='color:${ad.enabled ? '#388e3c':'#aaa'};font-weight:bold;'>${ad.enabled ? 'Bật' : 'Tắt'}</span></label></td>
+                  <td style='text-align:center;'>
+                    <button onclick="editAd('${ad.id}')" title="Sửa" style="background:#1976d2;color:#fff;border:none;border-radius:5px;padding:6px 14px 6px 10px;margin-right:4px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;"><i class='fas fa-edit'></i> Sửa</button>
+                    <button onclick="deleteAd('${ad.id}')" title="Xoá" style="background:#d32f2f;color:#fff;border:none;border-radius:5px;padding:6px 14px 6px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;"><i class='fas fa-trash'></i> Xoá</button>
+                </td>
+                </tr>`;
+            }).join('')}
+          </table>
+          </div>
+        `;
+      });
+    }
+    function showAdForm(ad) {
+      const adsContent = document.getElementById('adsContent');
+      adsContent.innerHTML = `<form id="adForm" style="max-width:420px;margin:0 auto;background:#fff;border-radius:8px;box-shadow:0 2px 8px #0001;padding:18px 16px;display:flex;flex-direction:column;gap:16px;">
+        <div style='display:flex;align-items:center;gap:8px;margin-bottom:4px;'>
+          <span style='font-size:20px;color:#388e3c;'><i class="fas fa-bullhorn"></i></span>
+          <span style='font-size:1.1rem;font-weight:bold;'>${ad ? 'Sửa quảng cáo' : 'Thêm quảng cáo mới'}</span>
+        </div>
+        <label style='font-weight:500;display:flex;flex-direction:column;gap:6px;'>
+          <span style="margin-bottom:2px;"><i class="fas fa-tag" style="color:#1976d2;"></i> Tên quảng cáo:</span>
+          <input name="name" style="width:100%;border-radius:6px;padding:10px 12px;border:1.5px solid #bbb;font-size:15px;box-sizing:border-box;" value="${ad?.name||''}" required>
+        </label>
+        <label style='font-weight:500;display:flex;flex-direction:column;gap:6px;'>
+          <span style="margin-bottom:2px;"><i class="fas fa-map-marker-alt" style="color:#fbc02d;"></i> Vị trí hiển thị quảng cáo:</span>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">
+            ${[
+              {pos:'header',label:'Header (Mobile)'},
+              {pos:'footer',label:'Footer'},
+              {pos:'left1',label:'Sidebar trái 1 (PC)'},
+              {pos:'left2',label:'Sidebar trái 2 (PC)'},
+              {pos:'right1',label:'Sidebar phải 1 (PC)'},
+              {pos:'right2',label:'Sidebar phải 2 (PC)'},
+              {pos:'main_top',label:'Trên nội dung'},
+              {pos:'main_bottom',label:'Dưới nội dung'},
+              {pos:'modal_header',label:'Popup Header (PC)'},
+              {pos:'modal_footer',label:'Popup Footer (PC)'},
+              {pos:'modal_left',label:'Popup Trái (PC)'},
+              {pos:'modal_right',label:'Popup Phải (PC)'}
+            ].map(({pos,label}) =>
+              `<label><input type="checkbox" name="positions" value="${pos}" ${ad?.positions?.includes(pos)||ad?.position===pos?'checked':''}> ${label}</label>`
+            ).join('')}
+          </div>
+        </label>
+        <label style='font-weight:500;display:flex;flex-direction:column;gap:6px;'>
+          <span>Thiết bị hiển thị:</span>
+          <select name="display" style="width:100%;border-radius:6px;padding:8px 10px;">
+            <option value="all" ${!ad?.display||ad?.display==='all'?'selected':''}>Cả PC & Mobile</option>
+            <option value="desktop" ${ad?.display==='desktop'?'selected':''}>Chỉ PC</option>
+            <option value="mobile" ${ad?.display==='mobile'?'selected':''}>Chỉ Mobile</option>
+          </select>
+        </label>
+        <label style='font-weight:500;display:flex;flex-direction:column;gap:6px;'>
+          <span style="margin-bottom:2px;"><i class="fas fa-code" style="color:#388e3c;"></i> Mã HTML quảng cáo:</span>
+          <textarea name="html" rows="3" style="width:100%;border-radius:6px;padding:10px 12px;border:1.5px solid #bbb;font-size:15px;resize:vertical;box-sizing:border-box;" required>${ad?.html||''}</textarea>
+        </label>
+        <div style='display:flex;gap:10px;'>
+          <label style='flex:1;font-weight:500;display:flex;flex-direction:column;gap:6px;'>
+            <span style="margin-bottom:2px;"><i class="fas fa-arrows-alt-h" style="color:#1976d2;"></i> Chiều rộng:</span>
+            <input name="width" style="width:100%;border-radius:6px;padding:10px 12px;border:1.5px solid #bbb;font-size:15px;box-sizing:border-box;" value="${ad?.width||''}">
+          </label>
+          <label style='flex:1;font-weight:500;display:flex;flex-direction:column;gap:6px;'>
+            <span style="margin-bottom:2px;"><i class="fas fa-arrows-alt-v" style="color:#fbc02d;"></i> Chiều cao:</span>
+            <input name="height" style="width:100%;border-radius:6px;padding:10px 12px;border:1.5px solid #bbb;font-size:15px;box-sizing:border-box;" value="${ad?.height||''}">
+          </label>
+        </div>
+        <label style='font-weight:500;display:flex;flex-direction:row;align-items:center;gap:8px;margin-bottom:0;'>
+          <input type="checkbox" name="enabled" ${ad?.enabled?'checked':''} style="accent-color:#388e3c;width:18px;height:18px;"> <span>Bật quảng cáo</span>
+        </label>
+        <div style='display:flex;gap:10px;justify-content:flex-end;margin-top:10px;'>
+          <button type="submit" style="background:#388e3c;color:#fff;padding:8px 18px;border:none;border-radius:6px;font-size:15px;font-weight:bold;cursor:pointer;">
+            <i class='fas fa-save'></i> ${ad ? 'Cập nhật' : 'Thêm mới'}
+          </button>
+          <button type="button" onclick="loadAds()" style="background:#aaa;color:#fff;padding:8px 18px;border:none;border-radius:6px;font-size:15px;font-weight:bold;cursor:pointer;">
+            <i class='fas fa-times'></i> Huỷ
+          </button>
+        </div>
+      </form>`;
+      document.getElementById('adForm').onsubmit = function(e) {
+        e.preventDefault();
+        const token = localStorage.getItem('adminToken');
+        // Lấy các vị trí đã chọn
+        const positions = Array.from(this.querySelectorAll('input[name="positions"]:checked')).map(i=>i.value);
+        const display = this.display.value;
+        const data = {
+          name: this.name.value,
+          positions,
+          display,
+          html: this.html.value,
+          enabled: this.enabled.checked,
+          width: this.width.value,
+          height: this.height.value
+        };
+        if (ad) {
+          fetch('/api/admin/ads/' + ad.id, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+            body: JSON.stringify(data)
+          }).then(loadAds);
+        } else {
+          fetch('/api/admin/ads', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+            body: JSON.stringify(data)
+          }).then(loadAds);
+        }
+      };
+    }
+    function editAd(id) {
+      const token = localStorage.getItem('adminToken');
+      if (!token) {
+        alert('Bạn cần đăng nhập để sửa quảng cáo.');
+        return;
+      }
+      fetch('/api/admin/ads', {
+        headers: { 'Authorization': 'Bearer ' + token }
+      })
+      .then(res => res.json())
+      .then(ads => {
+        const ad = ads.find(a => a.id === id);
+        showAdForm(ad);
+      });
+    }
+    function deleteAd(id) {
+      const token = localStorage.getItem('adminToken');
+      if (!token) {
+        alert('Bạn cần đăng nhập để xoá quảng cáo.');
+        return;
+      }
+      if (!confirm('Bạn chắc chắn muốn xoá quảng cáo này?')) return;
+      fetch('/api/admin/ads/' + id, {
+        method: 'DELETE',
+        headers: { 'Authorization': 'Bearer ' + token }
+      }).then(loadAds);
+    }
+    function toggleAd(id, enabled) {
+      const token = localStorage.getItem('adminToken');
+      if (!token) {
+        alert('Bạn cần đăng nhập để bật/tắt quảng cáo.');
+        return;
+      }
+      fetch('/api/admin/ads/' + id, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify({ enabled })
+      });
+    }
+    loadAds();
+
+    // SEO tools: Quản lý meta description, keywords
+    function loadSeoMeta() {
+      const token = localStorage.getItem('adminToken');
+      if (!token) {
+        document.getElementById('seoContent').innerHTML = 'Bạn cần đăng nhập để quản lý SEO.';
+        return;
+      }
+      fetch('/api/admin/seo-meta', {
+        headers: { 'Authorization': 'Bearer ' + token }
+      })
+      .then(res => {
+        if (res.status === 401) {
+          localStorage.removeItem('adminToken');
+          window.location.href = '/admin-login.html';
+          return;
+        }
+        return res.json();
+      })
+      .then(meta => {
+        if (!meta) return;
+        document.getElementById('seoContent').innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;">
+            <form id="seoMetaForm" style="flex:1;min-width:260px;max-width:420px;background:#fff;border-radius:8px;box-shadow:0 2px 8px #0001;padding:18px 16px;display:flex;flex-direction:column;gap:16px;">
+              <div style='display:flex;align-items:center;gap:8px;margin-bottom:4px;'>
+                <span style='font-size:22px;color:#388e3c;'><i class="fas fa-search"></i></span>
+                <span style='font-size:1.1rem;font-weight:bold;'>Cập nhật SEO trang chủ</span>
+              </div>
+              <label style='font-weight:500;display:flex;flex-direction:column;gap:6px;'>
+                <span style="margin-bottom:2px;"><i class="fas fa-align-left" style="color:#1976d2;"></i> Mô tả (description):</span>
+                <textarea name="description" rows="3" style="width:100%;border-radius:6px;padding:10px 12px;border:1.5px solid #bbb;font-size:15px;resize:vertical;box-sizing:border-box;" required>${meta.description||''}</textarea>
+              </label>
+              <label style='font-weight:500;display:flex;flex-direction:column;gap:6px;'>
+                <span style="margin-bottom:2px;"><i class="fas fa-key" style="color:#fbc02d;"></i> Từ khóa (keywords):</span>
+                <input name="keywords" style="width:100%;border-radius:6px;padding:10px 12px;border:1.5px solid #bbb;font-size:15px;box-sizing:border-box;" value="${meta.keywords||''}" required>
+              </label>
+              <button type="submit" id="seoMetaBtn" style="background:#388e3c;color:#fff;padding:10px 22px;border:none;border-radius:6px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:4px;">
+                <span id="seoMetaBtnText">Cập nhật</span>
+                <span id="seoMetaBtnLoading" style="display:none;margin-left:8px;">⏳</span>
+              </button>
+              <div id="seoMetaMsg" style="margin-top:6px;font-weight:bold;"></div>
+            </form>
+            <div style="flex:1;min-width:220px;max-width:340px;background:#f5f5f5;border-radius:8px;padding:16px 12px;box-shadow:0 2px 8px #0001;">
+              <div style='font-size:17px;font-weight:bold;margin-bottom:10px;color:#1976d2;'><i class="fas fa-eye"></i> Preview meta</div>
+              <div style='margin-bottom:8px;'><b>Description:</b><br><span id="seoPreviewDesc" style='color:#333;'>${meta.description||''}</span></div>
+              <div><b>Keywords:</b><br><span id="seoPreviewKey" style='color:#333;'>${meta.keywords||''}</span></div>
+            </div>
+          </div>
+        `;
+        // Live preview
+        const descInput = document.querySelector('#seoMetaForm textarea[name="description"]');
+        const keyInput = document.querySelector('#seoMetaForm input[name="keywords"]');
+        descInput.addEventListener('input',()=>{
+          document.getElementById('seoPreviewDesc').textContent = descInput.value;
+        });
+        keyInput.addEventListener('input',()=>{
+          document.getElementById('seoPreviewKey').textContent = keyInput.value;
+        });
+        document.getElementById('seoMetaForm').onsubmit = function(e) {
+          e.preventDefault();
+          const btn = document.getElementById('seoMetaBtn');
+          const btnText = document.getElementById('seoMetaBtnText');
+          const btnLoading = document.getElementById('seoMetaBtnLoading');
+          const msg = document.getElementById('seoMetaMsg');
+          btn.disabled = true;
+          btnLoading.style.display = '';
+          btnText.style.display = 'none';
+          msg.textContent = '';
+          const data = {
+            description: descInput.value,
+            keywords: keyInput.value
+          };
+          fetch('/api/admin/seo-meta', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+            body: JSON.stringify(data)
+          })
+          .then(res => {
+            if (res.status === 401) {
+              localStorage.removeItem('adminToken');
+              window.location.href = '/admin-login.html';
+              return;
+            }
+            return res.json();
+          })
+          .then(meta => {
+            if (!meta) return;
+            msg.textContent = '✅ Đã cập nhật thành công!';
+            msg.style.color = '#388e3c';
+            btn.disabled = false;
+            btnLoading.style.display = 'none';
+            btnText.style.display = '';
+          })
+          .catch(()=>{
+            msg.textContent = '❌ Lỗi cập nhật!';
+            msg.style.color = '#d32f2f';
+            btn.disabled = false;
+            btnLoading.style.display = 'none';
+            btnText.style.display = '';
+          });
+        };
+      });
+    }
+    loadSeoMeta();
+
+    // Đổi mật khẩu admin với loading và kiểm tra độ mạnh
+    const changePasswordSection = document.createElement('div');
+    changePasswordSection.className = 'section card';
+    changePasswordSection.innerHTML = `
+      <div style="max-width:420px;margin:0 auto;background:#fff;border-radius:8px;box-shadow:0 2px 8px #0001;padding:18px 16px;">
+        <div style='display:flex;align-items:center;gap:8px;margin-bottom:12px;'>
+          <span style='font-size:22px;color:#d32f2f;'><i class="fas fa-lock"></i></span>
+          <span style='font-size:1.1rem;font-weight:bold;'>Đổi mật khẩu admin</span>
+        </div>
+        <form id="changePasswordForm" style="display:flex;flex-direction:column;gap:14px;">
+          <label style='font-weight:500;display:flex;flex-direction:column;gap:6px;'>
+            <span style="margin-bottom:2px;"><i class="fas fa-key" style="color:#1976d2;"></i> Mật khẩu cũ:</span>
+            <input type="password" name="oldPassword" placeholder="Nhập mật khẩu cũ" style="width:100%;border-radius:6px;padding:10px 12px;border:1.5px solid #bbb;font-size:15px;box-sizing:border-box;" required>
+          </label>
+          <label style='font-weight:500;display:flex;flex-direction:column;gap:6px;'>
+            <span style="margin-bottom:2px;"><i class="fas fa-shield-alt" style="color:#388e3c;"></i> Mật khẩu mới:</span>
+            <input type="password" name="newPassword" placeholder="Nhập mật khẩu mới" id="newPassword" style="width:100%;border-radius:6px;padding:10px 12px;border:1.5px solid #bbb;font-size:15px;box-sizing:border-box;" required>
+          </label>
+          <div id="passwordStrength" style="font-size:13px;margin-bottom:0;height:18px;min-height:18px;"></div>
+          <label style='font-weight:500;display:flex;flex-direction:column;gap:6px;'>
+            <span style="margin-bottom:2px;"><i class="fas fa-check-double" style="color:#fbc02d;"></i> Xác nhận mật khẩu mới:</span>
+            <input type="password" name="confirmPassword" placeholder="Nhập lại mật khẩu mới" style="width:100%;border-radius:6px;padding:10px 12px;border:1.5px solid #bbb;font-size:15px;box-sizing:border-box;" required>
+          </label>
+          <button type="submit" id="changePasswordBtn" style="background:#d32f2f;color:#fff;padding:10px 22px;border:none;border-radius:6px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:4px;">
+            <span id="changePasswordBtnText">Đổi mật khẩu</span>
+            <span id="changePasswordLoading" style="display:none;margin-left:8px;">⏳</span>
+          </button>
+        </form>
+        <div id="changePasswordMsg" style="margin-top:10px;font-weight:bold;"></div>
+      </div>
+    `;
+    document.querySelector('.dashboard').appendChild(changePasswordSection);
+    // Kiểm tra độ mạnh mật khẩu mới
+    function checkPasswordStrength(pw) {
+      let score = 0;
+      if (pw.length >= 8) score++;
+      if (/[A-Z]/.test(pw)) score++;
+      if (/[a-z]/.test(pw)) score++;
+      if (/[0-9]/.test(pw)) score++;
+      if (/[^A-Za-z0-9]/.test(pw)) score++;
+      if (pw.length >= 12) score++;
+      if (score <= 2) return { text: 'Yếu', color: '#d32f2f' };
+      if (score <= 4) return { text: 'Trung bình', color: '#fbc02d' };
+      return { text: 'Mạnh', color: '#388e3c' };
+    }
+    document.getElementById('newPassword').addEventListener('input', function() {
+      const val = this.value;
+      const strength = checkPasswordStrength(val);
+      const el = document.getElementById('passwordStrength');
+      if (val) {
+        let icon = strength.text==='Mạnh'?'<i class="fas fa-check-circle"></i>':strength.text==='Trung bình'?'<i class="fas fa-exclamation-circle"></i>':'<i class="fas fa-times-circle"></i>';
+        el.innerHTML = icon+` <span style='color:${strength.color};font-weight:bold;'>Độ mạnh mật khẩu: ${strength.text}</span>`;
+      } else {
+        el.innerHTML = '';
+      }
+    });
+    document.getElementById('changePasswordForm').onsubmit = async function(e) {
+      e.preventDefault();
+      const oldPassword = this.oldPassword.value;
+      const newPassword = this.newPassword.value;
+      const confirmPassword = this.confirmPassword.value;
+      const msg = document.getElementById('changePasswordMsg');
+      const btn = document.getElementById('changePasswordBtn');
+      const btnText = document.getElementById('changePasswordBtnText');
+      const loading = document.getElementById('changePasswordLoading');
+      msg.textContent = '';
+      msg.className = '';
+      btn.disabled = true;
+      loading.style.display = '';
+      btnText.style.display = 'none';
+      if (newPassword !== confirmPassword) {
+        msg.textContent = '❌ Mật khẩu mới không khớp!';
+        msg.style.color = '#d32f2f';
+        btn.disabled = false;
+        loading.style.display = 'none';
+        btnText.style.display = '';
+        return;
+      }
+      // Kiểm tra độ mạnh tối thiểu
+      const strength = checkPasswordStrength(newPassword);
+      if (strength.text === 'Yếu') {
+        msg.textContent = '❌ Mật khẩu mới quá yếu! Hãy dùng ít nhất 8 ký tự, gồm chữ hoa, số hoặc ký tự đặc biệt.';
+        msg.style.color = '#d32f2f';
+        btn.disabled = false;
+        loading.style.display = 'none';
+        btnText.style.display = '';
+        return;
+      }
+      const token = localStorage.getItem('adminToken');
+      const res = await fetch('/api/admin/change-password', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify({ oldPassword, newPassword })
+      });
+      const data = await res.json();
+      btn.disabled = false;
+      loading.style.display = 'none';
+      btnText.style.display = '';
+      if (res.ok && data.success) {
+        msg.textContent = '✅ ' + data.message;
+        msg.style.color = '#388e3c';
+        this.reset();
+        document.getElementById('passwordStrength').innerHTML = '';
+      } else {
+        msg.textContent = '❌ ' + (data.error || 'Đổi mật khẩu thất bại!');
+        msg.style.color = '#d32f2f';
+      }
+    };
+
+    // --- Terminal Ubuntu realtime ---
+    function startTerminalStream() {
+      const terminalContent = document.getElementById('terminalContent');
+      terminalContent.innerHTML = '';
+      const token = localStorage.getItem('adminToken');
+      let es;
+      try {
+        es = new EventSource('/api/admin/terminal/stream?token=' + encodeURIComponent(token));
+      } catch (e) {
+        terminalContent.textContent = '[Không thể kết nối tới API terminal realtime]';
+        return;
+      }
+      es.onmessage = (event) => {
+        // Xử lý từng dòng log, thêm thời gian nếu có
+        const lines = event.data.split('\\n');
+        lines.forEach(line => {
+          if (!line.trim()) return;
+          // Tìm thời gian đầu dòng (ví dụ: Jul 25 00:00:18 ...)
+          const timeMatch = line.match(/^(\w{3} \d{2} \d{2}:\d{2}:\d{2}) (.*)$/);
+          if (timeMatch) {
+            terminalContent.innerHTML += `<div><span style='color:#90caf9;font-weight:bold;'>${timeMatch[1]}</span> <span style='color:#fff;'>${timeMatch[2]}</span></div>`;
+          } else {
+            terminalContent.innerHTML += `<div style='color:#fff;'>${line}</div>`;
+          }
+        });
+        terminalContent.scrollTop = terminalContent.scrollHeight;
+      };
+      es.onerror = () => {
+        terminalContent.innerHTML += '<div style="color:#f44336;">[Mất kết nối terminal realtime]</div>';
+        es.close();
+      };
+    }
+    startTerminalStream();
+
+    // --- VPS Info (RAM, CPU, Disk) ---
+    function renderProgressBar(percent, color) {
+      return `<div style="background:#eee;width:100%;height:16px;border-radius:8px;overflow:hidden;margin:2px 0 6px 0;position:relative;">
+        <div style="width:${percent}%;height:100%;background:repeating-linear-gradient(135deg,${color},${color} 10px,#fff2 10px,#fff2 20px);transition:width 0.7s;animation:moveBar 1.2s linear infinite;"></div>
+        <span style="position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:12px;color:#222;font-weight:bold;">${percent}%</span>
+      </div>`;
+    }
+    function parsePercent(str) {
+      const m = str.match(/(\d+)%/); return m ? parseInt(m[1]) : 0;
+    }
+    function loadVpsInfo() {
+      const token = localStorage.getItem('adminToken');
+      fetch('/api/admin/vps-info', {
+        headers: { 'Authorization': 'Bearer ' + token }
+      })
+      .then(res => res.ok ? res.json() : Promise.reject())
+      .then(info => {
+        // RAM
+        let ramUsed = 0, ramTotal = 0, ramPercent = 0;
+        const ramMatch = info.ram.match(/([\d.]+)MB \/ ([\d.]+)MB/);
+        if (ramMatch) {
+          ramUsed = parseFloat(ramMatch[1]);
+          ramTotal = parseFloat(ramMatch[2]);
+          ramPercent = Math.round(ramUsed / ramTotal * 100);
+        }
+        // CPU chỉ hiển thị model và số core
+        // Ổ đĩa: phân tích từng dòng
+        let diskHtml = '';
+        if (info.disk && info.disk.includes('<br>')) {
+          const lines = info.disk.split('<br>');
+          diskHtml = '<table style="width:100%;font-size:13px;background:#fafafa"><tr><th>Phân vùng</th><th>Tổng</th><th>Đã dùng</th><th>Còn lại</th><th>%</th><th></th></tr>';
+          lines.forEach(line => {
+            const cols = line.trim().split(/\s+/);
+            if (cols.length >= 6) {
+              const percent = parsePercent(cols[4]);
+              let color = percent < 70 ? '#4caf50' : percent < 90 ? '#ffc107' : '#d32f2f';
+              diskHtml += `<tr><td><span style='font-size:16px'>💽</span> ${cols[0]}</td><td>${cols[1]}</td><td>${cols[2]}</td><td>${cols[3]}</td><td>${cols[4]}</td><td>${renderProgressBar(percent, color)}</td></tr>`;
+            }
+          });
+          diskHtml += '</table>';
+        } else {
+          diskHtml = info.disk || 'N/A';
+        }
+        document.getElementById('vpsInfoContent').innerHTML =
+          `<span style="font-size:18px;vertical-align:middle;">🧠</span> <b>RAM:</b> ${info.ram || 'N/A'}
+          ${renderProgressBar(ramPercent, ramPercent < 70 ? '#4caf50' : ramPercent < 90 ? '#ffc107' : '#d32f2f')}
+          <span style="font-size:18px;vertical-align:middle;">🖥️</span> <b>CPU:</b> ${info.cpu || 'N/A'}<br>
+          <span style="font-size:18px;vertical-align:middle;">💾</span> <b>Ổ đĩa:</b><br>${diskHtml}`;
+      })
+      .catch(() => {
+        document.getElementById('vpsInfoContent').textContent = 'Không lấy được thông tin VPS!';
+      });
+    }
+    loadVpsInfo();
+    setInterval(loadVpsInfo, 10000); // Cập nhật mỗi 10 giây
+    
+    // Load thông tin tốc độ mạng
+    function loadNetworkSpeed() {
+      const token = localStorage.getItem('adminToken');
+      fetch('/api/admin/network-speed', {
+        headers: { 'Authorization': 'Bearer ' + token }
+      })
+      .then(res => {
+        if (res.status === 401) {
+          localStorage.removeItem('adminToken');
+          window.location.href = '/admin-login.html';
+          return;
+        }
+        return res.json();
+      })
+      .then(data => {
+        if (!data) return;
+        
+        const statusColor = data.status === 'success' ? '#388e3c' : data.status === 'partial' ? '#fbc02d' : '#d32f2f';
+        const statusIcon = data.status === 'success' ? '✅' : data.status === 'partial' ? '⚠️' : '❌';
+        
+        document.getElementById('networkSpeedContent').innerHTML = `
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:16px;">
+            <div style="background:#fff;border-radius:8px;padding:12px;box-shadow:0 2px 4px #0001;">
+              <div style="font-size:14px;color:#666;">Download</div>
+              <div style="font-size:18px;font-weight:bold;color:#1976d2;">${data.download}</div>
+            </div>
+            <div style="background:#fff;border-radius:8px;padding:12px;box-shadow:0 2px 4px #0001;">
+              <div style="font-size:14px;color:#666;">Upload</div>
+              <div style="font-size:18px;font-weight:bold;color:#388e3c;">${data.upload}</div>
+            </div>
+            <div style="background:#fff;border-radius:8px;padding:12px;box-shadow:0 2px 4px #0001;">
+              <div style="font-size:14px;color:#666;">Latency</div>
+              <div style="font-size:18px;font-weight:bold;color:#fbc02d;">${data.latency}</div>
+            </div>
+            <div style="background:#fff;border-radius:8px;padding:12px;box-shadow:0 2px 4px #0001;">
+              <div style="font-size:14px;color:#666;">Trạng thái</div>
+              <div style="font-size:18px;font-weight:bold;color:${statusColor};">${statusIcon} ${data.status}</div>
+            </div>
+          </div>
+          <div style="background:#f5f5f5;border-radius:8px;padding:12px;font-size:13px;color:#666;">
+            <strong>Thông báo:</strong> ${data.message}<br>
+            <strong>Phương pháp:</strong> ${data.method || 'Không xác định'}
+          </div>
+          <div style="margin-top:12px;">
+            <button id="networkSpeedBtn" onclick="loadNetworkSpeedWithLoading()" style="background:#1976d2;color:#fff;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;font-size:14px;">
+              🔄 Kiểm tra lại
+            </button>
+            <span style="margin-left:12px;font-size:12px;color:#666;">
+              Cập nhật lần cuối: ${new Date().toLocaleTimeString('vi-VN')}
+            </span>
+          </div>
+        `;
+      })
+      .catch(error => {
+        document.getElementById('networkSpeedContent').innerHTML = `
+          <div style="color:#d32f2f;">Lỗi khi kiểm tra tốc độ mạng.</div>
+          <button id="networkSpeedBtn" onclick="loadNetworkSpeedWithLoading()" style="background:#1976d2;color:#fff;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;font-size:14px;margin-top:8px;">
+            🔄 Thử lại
+          </button>
+        `;
+      });
+    }
+    
+    loadNetworkSpeed();
+    
+    // Hàm kiểm tra tốc độ mạng với loading state
+    function loadNetworkSpeedWithLoading() {
+      const btn = document.getElementById('networkSpeedBtn');
+      const originalText = btn.innerHTML;
+      
+      // Hiển thị loading state
+      btn.innerHTML = '⏳ Đang kiểm tra...';
+      btn.disabled = true;
+      btn.style.background = '#666';
+      
+      // Gọi API kiểm tra tốc độ mạng
+      const token = localStorage.getItem('adminToken');
+      fetch('/api/admin/network-speed', {
+        headers: { 'Authorization': 'Bearer ' + token }
+      })
+      .then(res => {
+        if (res.status === 401) {
+          localStorage.removeItem('adminToken');
+          window.location.href = '/admin-login.html';
+          return;
+        }
+        return res.json();
+      })
+      .then(data => {
+        if (!data) return;
+        
+        const statusColor = data.status === 'success' ? '#388e3c' : data.status === 'partial' ? '#fbc02d' : '#d32f2f';
+        const statusIcon = data.status === 'success' ? '✅' : data.status === 'partial' ? '⚠️' : '❌';
+        
+        document.getElementById('networkSpeedContent').innerHTML = `
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:16px;">
+            <div style="background:#fff;border-radius:8px;padding:12px;box-shadow:0 2px 4px #0001;">
+              <div style="font-size:14px;color:#666;">Download</div>
+              <div style="font-size:18px;font-weight:bold;color:#1976d2;">${data.download}</div>
+            </div>
+            <div style="background:#fff;border-radius:8px;padding:12px;box-shadow:0 2px 4px #0001;">
+              <div style="font-size:14px;color:#666;">Upload</div>
+              <div style="font-size:18px;font-weight:bold;color:#388e3c;">${data.upload}</div>
+            </div>
+            <div style="background:#fff;border-radius:8px;padding:12px;box-shadow:0 2px 4px #0001;">
+              <div style="font-size:14px;color:#666;">Latency</div>
+              <div style="font-size:18px;font-weight:bold;color:#fbc02d;">${data.latency}</div>
+            </div>
+            <div style="background:#fff;border-radius:8px;padding:12px;box-shadow:0 2px 4px #0001;">
+              <div style="font-size:14px;color:#666;">Trạng thái</div>
+              <div style="font-size:18px;font-weight:bold;color:${statusColor};">${statusIcon} ${data.status}</div>
+            </div>
+          </div>
+          <div style="background:#f5f5f5;border-radius:8px;padding:12px;font-size:13px;color:#666;">
+            <strong>Thông báo:</strong> ${data.message}<br>
+            <strong>Phương pháp:</strong> ${data.method || 'Không xác định'}
+          </div>
+          <div style="margin-top:12px;">
+            <button id="networkSpeedBtn" onclick="loadNetworkSpeedWithLoading()" style="background:#1976d2;color:#fff;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;font-size:14px;">
+              🔄 Kiểm tra lại
+            </button>
+            <span style="margin-left:12px;font-size:12px;color:#666;">
+              Cập nhật lần cuối: ${new Date().toLocaleTimeString('vi-VN')}
+            </span>
+          </div>
+        `;
+        
+        // Hiển thị thông báo thành công
+        showUpdateNotification('Đã cập nhật thông tin tốc độ mạng');
+      })
+      .catch(error => {
+        document.getElementById('networkSpeedContent').innerHTML = `
+          <div style="color:#d32f2f;">Lỗi khi kiểm tra tốc độ mạng.</div>
+          <button id="networkSpeedBtn" onclick="loadNetworkSpeedWithLoading()" style="background:#1976d2;color:#fff;border:none;padding:8px 16px;border-radius:4px;cursor:pointer;font-size:14px;margin-top:8px;">
+            🔄 Thử lại
+          </button>
+        `;
+        
+        // Hiển thị thông báo lỗi
+        showUpdateNotification('Lỗi khi kiểm tra tốc độ mạng');
+      })
+      .finally(() => {
+        // Khôi phục trạng thái nút
+        const btn = document.getElementById('networkSpeedBtn');
+        if (btn) {
+          btn.innerHTML = '🔄 Kiểm tra lại';
+          btn.disabled = false;
+          btn.style.background = '#1976d2';
+        }
+      });
+    }
+    
+    // Bỏ tự động cập nhật, chỉ cập nhật khi nhấn nút "🔄 Kiểm tra lại"
+    // setInterval(loadNetworkSpeed, 30000); // Cập nhật mỗi 30 giây (vì kiểm tra tốc độ mạng tốn thời gian)
+  </script>
+</body>
+</html> 

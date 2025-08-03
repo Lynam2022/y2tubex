@@ -1,0 +1,146 @@
+[
+  {
+    "name": "mobile-header",
+    "positions": [
+      "header"
+    ],
+    "display": "mobile",
+    "html": "<div style=\"background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:white;padding:0;border-radius:8px;text-align:center;font-size:14px;display:flex;align-items:center;justify-content:center;height:50px;width:100%;font-weight:500;\"><div><strong>📱 Mobile Header Ad</strong><br><span style=\"font-size:12px;opacity:0.9;\">320x50 Banner (Google AdSense)</span></div></div>",
+    "enabled": false,
+    "width": "320px",
+    "height": "50px",
+    "id": "1753620471626"
+  },
+  {
+    "name": "footer-ad",
+    "positions": [
+      "footer"
+    ],
+    "display": "all",
+    "html": "<div style=\"background:#4ecdc4;color:white;padding:15px;border-radius:8px;text-align:center;margin:10px 0;\"><h4>🦶 Footer Ad</h4><p>Vị trí: Footer</p><p>Hiển thị: Tất cả thiết bị</p></div>",
+    "enabled": false,
+    "width": "100%",
+    "height": "auto",
+    "id": "1753620471627"
+  },
+  {
+    "name": "desktop-left1",
+    "positions": [
+      "left1"
+    ],
+    "display": "desktop",
+    "html": "<div style=\"background:#45b7d1;color:white;padding:20px;border-radius:8px;text-align:center;\"><h4>🖥️ Desktop Left 1</h4><p>Vị trí: Sidebar trái 1 (PC)</p><p>Hiển thị: Desktop only</p></div>",
+    "enabled": true,
+    "width": "100%",
+    "height": "200px",
+    "id": "1753620471628"
+  },
+  {
+    "name": "desktop-left2",
+    "positions": [
+      "left2"
+    ],
+    "display": "desktop",
+    "html": "<div style=\"background:#96ceb4;color:white;padding:20px;border-radius:8px;text-align:center;\"><h4>🖥️ Desktop Left 2</h4><p>Vị trí: Sidebar trái 2 (PC)</p><p>Hiển thị: Desktop only</p></div>",
+    "enabled": true,
+    "width": "100%",
+    "height": "200px",
+    "id": "1753620471629"
+  },
+  {
+    "name": "desktop-right1",
+    "positions": [
+      "right1"
+    ],
+    "display": "desktop",
+    "html": "<div style=\"background:#feca57;color:white;padding:20px;border-radius:8px;text-align:center;\"><h4>🖥️ Desktop Right 1</h4><p>Vị trí: Sidebar phải 1 (PC)</p><p>Hiển thị: Desktop only</p></div>",
+    "enabled": true,
+    "width": "100%",
+    "height": "200px",
+    "id": "1753620471630"
+  },
+  {
+    "name": "desktop-right2",
+    "positions": [
+      "right2"
+    ],
+    "display": "desktop",
+    "html": "<div style=\"background:#ff9ff3;color:white;padding:20px;border-radius:8px;text-align:center;\"><h4>🖥️ Desktop Right 2</h4><p>Vị trí: Sidebar phải 2 (PC)</p><p>Hiển thị: Desktop only</p></div>",
+    "enabled": true,
+    "width": "100%",
+    "height": "200px",
+    "id": "1753620471631"
+  },
+  {
+    "name": "main-top",
+    "positions": [
+      "main_top"
+    ],
+    "display": "all",
+    "html": "<div style=\"background:#ff9f43;color:white;padding:15px;border-radius:8px;text-align:center;margin:10px 0;\"><h4>📄 Main Top Ad</h4><p>Vị trí: Trên nội dung</p><p>Hiển thị: Tất cả thiết bị</p></div>",
+    "enabled": true,
+    "width": "100%",
+    "height": "auto",
+    "id": "1753620471632"
+  },
+  {
+    "name": "main-bottom",
+    "positions": [
+      "main_bottom"
+    ],
+    "display": "all",
+    "html": "<div style=\"background:#54a0ff;color:white;padding:15px;border-radius:8px;text-align:center;margin:10px 0;\"><h4>📄 Main Bottom Ad</h4><p>Vị trí: Dưới nội dung</p><p>Hiển thị: Tất cả thiết bị</p></div>",
+    "enabled": true,
+    "width": "100%",
+    "height": "auto",
+    "id": "1753620471633"
+  },
+  {
+    "name": "popup-header",
+    "positions": [
+      "modal_header"
+    ],
+    "display": "desktop",
+    "html": "<div style=\"background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:white;padding:0;border-radius:8px;text-align:center;font-size:16px;display:flex;align-items:center;justify-content:center;height:90px;width:100%;font-weight:500;\"><div><strong>🎯 Google AdSense Style</strong><br><span style=\"font-size:14px;opacity:0.9;\">728x90 Leaderboard Banner</span></div></div>",
+    "enabled": false,
+    "width": "728px",
+    "height": "90px",
+    "id": "1753620471634"
+  },
+  {
+    "name": "popup-footer",
+    "positions": [
+      "modal_footer"
+    ],
+    "display": "desktop",
+    "html": "<div style=\"background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);color:white;padding:0;border-radius:8px;text-align:center;font-size:16px;display:flex;align-items:center;justify-content:center;height:90px;width:100%;font-weight:500;\"><div><strong>🎯 Google AdSense Style</strong><br><span style=\"font-size:14px;opacity:0.9;\">728x90 Leaderboard Banner</span></div></div>",
+    "enabled": false,
+    "width": "728px",
+    "height": "90px",
+    "id": "1753620471635"
+  },
+  {
+    "name": "popup-left",
+    "positions": [
+      "modal_left"
+    ],
+    "display": "desktop",
+    "html": "<div style=\"background:linear-gradient(180deg,#a8edea 0%,#fed6e3 100%);color:#333;padding:0;border-radius:8px;text-align:center;font-size:14px;display:flex;align-items:center;justify-content:center;height:600px;width:100%;font-weight:500;\"><div><strong>🎯 Google AdSense Style</strong><br><span style=\"font-size:12px;opacity:0.8;\">160x600 Wide Skyscraper</span></div></div>",
+    "enabled": false,
+    "width": "160px",
+    "height": "600px",
+    "id": "1753620471636"
+  },
+  {
+    "name": "popup-right",
+    "positions": [
+      "modal_right"
+    ],
+    "display": "desktop",
+    "html": "<div style=\"background:linear-gradient(180deg,#ffecd2 0%,#fcb69f 100%);color:#333;padding:0;border-radius:8px;text-align:center;font-size:14px;display:flex;align-items:center;justify-content:center;height:600px;width:100%;font-weight:500;\"><div><strong>🎯 Google AdSense Style</strong><br><span style=\"font-size:12px;opacity:0.8;\">160x600 Wide Skyscraper</span></div></div>",
+    "enabled": false,
+    "width": "160px",
+    "height": "600px",
+    "id": "1753620471637"
+  }
+]
